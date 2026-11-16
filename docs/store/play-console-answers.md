@@ -55,8 +55,12 @@ Follow-up questions if shown:
 **No.**
 
 ## Permissions
-- `ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`: **foreground only**, used during a run. No background-location declaration is needed: background location is explicitly blocked in `app.json`.
-- No camera, microphone, contacts, SMS or phone permissions.
+Final manifest, verified with a local `expo prebuild` on 2026-11-16:
+- `ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`: **foreground only**, used during a run. No background-location declaration is needed: background location is explicitly removed in `app.json`.
+- `INTERNET`: standard React Native permission. The v1 app sends no data.
+- `VIBRATE`: standard, harmless.
+- **Removed:** background location, microphone, storage read/write, "draw over other apps". Files are opened and shared through Android's system picker and share sheet, which need no storage permission.
+- No camera, contacts, SMS or phone permissions.
 
 ## Store listing: "Contains ads", "In-app purchases"
 **No** / **No.**

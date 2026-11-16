@@ -9,13 +9,13 @@
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "com.paceiqapp.paceiq",
+      "bundleIdentifier": "com.terrapaceapp.terrapace",
       "config": {
         "usesNonExemptEncryption": false
       }
     },
     "android": {
-      "package": "com.paceiqapp.paceiq",
+      "package": "com.terrapaceapp.terrapace",
       "adaptiveIcon": {
         "backgroundColor": "#090A0F",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -28,7 +28,10 @@
       ],
       "blockedPermissions": [
         "android.permission.ACCESS_BACKGROUND_LOCATION",
-        "android.permission.RECORD_AUDIO"
+        "android.permission.RECORD_AUDIO",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.SYSTEM_ALERT_WINDOW"
       ],
       "predictiveBackGestureEnabled": false,
       "intentFilters": [

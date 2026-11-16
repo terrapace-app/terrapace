@@ -21,6 +21,7 @@ Every bug goes here: the ones the user reports (**U-###**) and the ones found in
 | S-013 | v1 additions | Plan header | The Save button touched the right edge on 360 dp phones. | More horizontal padding. | Screenshot check at 360×640 |
 | S-014 | v1 additions | Number fields | In narrow side-by-side fields (temperature/humidity), the °C and % labels were pushed out of view. | Text input can shrink (`minWidth: 0`). | Screenshot check at 360×640 (`docs/store/screenshots/04`) |
 | S-015 | v1 additions | Tooling | Expo CLI warned that Node 22.11 is below the 22.13 it requires. | Installed Node 22.23.5 (checksum-verified). | Dev-server log must show no Node warning |
+| S-016 | Bundle-ID step | Android manifest | Expo defaults added storage read/write and "draw over other apps" permissions the app doesn't use (Play review and Data safety risk). | Added to `blockedPermissions`; verified with a local `expo prebuild`. | Before each store build: run `npx expo prebuild -p android --no-install --clean`, check the permissions, then delete `android/` and revert `package.json` |
 
 ## Open
 - **U-001: still waiting for the user's retest.** The "Testing results" line in the user's last message was the unfilled template, so it isn't confirmed fixed. If it still fails, the on-screen "Details" line says which reader failed and why.
