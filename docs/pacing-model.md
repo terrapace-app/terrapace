@@ -88,7 +88,7 @@ Plus a small "rebalance" remainder in course mode. They always sum to the split'
 3. Fills elevation gaps by interpolation.
 4. Resamples every 20 m, then applies a 200 m centred moving average to remove GPS noise.
 5. Gain and loss use a 3 m hysteresis.
-6. Stored at 50 m spacing as [km, elevation] pairs only. **No GPS coordinates are kept.**
+6. Stored at 50 m spacing as [km, elevation] pairs, plus the matching [lat, lon] (on the phone only) so the course can be exported as GPX or FIT for Garmin Connect. Nothing is uploaded.
 
 ## Not modelled in v1
 Wind, heart rate, fatigue and drift, fuelling, acclimatisation, pacing strategy (negative splits), and personal calibration.

@@ -1,12 +1,12 @@
 import * as DocumentPicker from 'expo-document-picker';
-import { File } from 'expo-file-system';
 import { router, Stack, useLocalSearchParams, usePreventRemove } from 'expo-router';
-import { useMemo, useState } from 'react';
-import { ActivityIndicator, Alert, Platform, Pressable, Text, TextInput, View } from 'react-native';
+import { useEffect, useMemo, useState } from 'react';
+import { ActivityIndicator, Alert, Pressable, Text, TextInput, View } from 'react-native';
 import { ElevationChart } from '../../components/ElevationChart';
 import { Icon } from '../../components/Icon';
 import { Banner, Button, Card, Chip, NumberField, Row, Screen, Segmented, Stat, T } from '../../components/ui';
 import { GpxError, MAX_GPX_BYTES, courseFromGpxText } from '../../course/gpx';
+import { readPickedText } from '../../course/readFile';
 import { SURFACES, type Surface } from '../../pacing/factors';
 import { type PlanResult, type Reason, type Split, type Warning, generatePlan, validatePlanInput } from '../../pacing/plan';
 import {
@@ -24,18 +24,39 @@ import {
   unitToKm,
 } from '../../pacing/units';
 import { altFromDisplay, altToDisplay, altUnit, displayName, newPlanDraft, tempFromDisplay, tempToDisplay, tempUnit } from '../../storage/defaults';
+import { clearPendingCourse, peekPendingCourse } from '../../storage/pendingImport';
 import { usePalette, useStore } from '../../storage/store';
 import type { SavedPlan } from '../../storage/types';
 import { MIN_TOUCH, radius, space } from '../../theme/tokens';
 
 type Tab = 'setup' | 'splits';
 
+/** Starts a new plan from a course shared from another app, if one is waiting. */
+function draftFromPending(draft: SavedPlan): SavedPlan {
+  const course = peekPendingCourse();
+  if (!course) return draft;
+  const hilly = course.hasElevation && course.gainM / Math.max(1, course.distanceKm) > 15;
+  return {
+    ...draft,
+    course,
+    name: course.name,
+    raceKind: hilly ? 'trail' : 'custom',
+    surface: hilly ? 'packed' : 'road',
+    distanceKm: Math.min(250, Math.max(0.4, +course.distanceKm.toFixed(3))),
+    goalSec: Math.round(course.distanceKm * (hilly ? 480 : 360)),
+  };
+}
+
 export default function PlanScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { plans, settings, savePlan } = useStore();
   const p = usePalette();
   const saved = plans.find((x) => x.id === id) ?? null;
-  const [draft, setDraft] = useState<SavedPlan>(() => saved ?? newPlanDraft(settings.units));
+  const [draft, setDraft] = useState<SavedPlan>(() => saved ?? draftFromPending(newPlanDraft(settings.units)));
+  // A course received from another app has now been turned into this draft.
+  useEffect(() => {
+    if (!saved) clearPendingCourse();
+  }, [saved]);
   const [tab, setTab] = useState<Tab>(saved ? 'splits' : 'setup');
   const isSaved = plans.some((x) => x.id === draft.id);
   const savedVersion = plans.find((x) => x.id === draft.id);
@@ -93,7 +114,7 @@ export default function PlanScreen() {
           title: isSaved ? 'Edit plan' : 'New plan',
           headerRight: () =>
             dirty ? (
-              <Pressable accessibilityRole="button" onPress={save} hitSlop={10} style={{ minHeight: MIN_TOUCH - 4, justifyContent: 'center', paddingHorizontal: 4 }}>
+              <Pressable accessibilityRole="button" onPress={save} hitSlop={10} style={{ minHeight: MIN_TOUCH - 4, justifyContent: 'center', paddingHorizontal: 12 }}>
                 <Text style={{ color: p.accentText, fontSize: 17, fontWeight: '700' }}>Save</Text>
               </Pressable>
             ) : null,
@@ -113,7 +134,15 @@ export default function PlanScreen() {
       {tab === 'setup' ? (
         <Setup draft={draft} set={set} errors={errors} result={result} onShowSplits={() => setTab('splits')} />
       ) : (
-        <Splits draft={draft} result={result} errors={errors} onEdit={() => setTab('setup')} onStartRun={() => (save() ? router.push(`/run/${draft.id}`) : undefined)} dirty={dirty} />
+        <Splits
+          draft={draft}
+          result={result}
+          errors={errors}
+          onEdit={() => setTab('setup')}
+          onStartRun={() => (save() ? router.push(`/run/${draft.id}`) : undefined)}
+          onExport={() => (save() ? router.push(`/export/${draft.id}`) : undefined)}
+          dirty={dirty}
+        />
       )}
     </>
   );
@@ -163,17 +192,18 @@ function Setup({
       const asset = res.assets[0];
       if (asset.size != null && asset.size > MAX_GPX_BYTES) throw new GpxError('too-large', 'This file is larger than 25 MB.');
       setImporting(true);
-      const text = Platform.OS === 'web' && asset.file ? await asset.file.text() : await new File(asset.uri).text();
+      const text = await readPickedText(asset);
       const course = courseFromGpxText(text, asset.name ?? null);
       const patch: Partial<SavedPlan> = { course };
       if (editableDistance) patch.distanceKm = +course.distanceKm.toFixed(3);
       if (!draft.name.trim()) patch.name = course.name;
       set(patch);
     } catch (e) {
+      console.warn('[GPX import]', e);
       setImportError(
         e instanceof GpxError
           ? `${e.message} Export the route as a .gpx file from your running or mapping app and try again.`
-          : 'This file could not be read. Make sure it is a .gpx file and try again.',
+          : `This file could not be read. Make sure it is a .gpx file and try again.\n\nDetails: ${e instanceof Error ? e.message : String(e)}`,
       );
     } finally {
       setImporting(false);
@@ -300,7 +330,7 @@ function Setup({
         ) : (
           <>
             <T kind="secondary" style={{ marginBottom: space.md }}>
-              Import the course as a GPX file (export it from your watch, running app or route planner) to shape splits around the hills.
+              Import GPX from your trail app, watch or route planner (export or share the route as a .gpx file) to shape splits around the hills. You can also share a .gpx file straight to PaceIQ from another app.
             </T>
             <Button kind="secondary" icon="upload" title={importing ? 'Reading file…' : 'Import GPX file'} onPress={importGpx} disabled={importing} />
           </>
@@ -433,6 +463,7 @@ function Splits({
   errors,
   onEdit,
   onStartRun,
+  onExport,
   dirty,
 }: {
   draft: SavedPlan;
@@ -440,6 +471,7 @@ function Splits({
   errors: string[];
   onEdit: () => void;
   onStartRun: () => void;
+  onExport: () => void;
   dirty: boolean;
 }) {
   const p = usePalette();
@@ -508,6 +540,7 @@ function Splits({
       </Pressable>
 
       <Button title={dirty ? 'Save and start run' : 'Start run'} icon="gps" onPress={onStartRun} />
+      <Button title="Export for Garmin" kind="secondary" icon="upload" onPress={onExport} style={{ marginTop: space.sm }} />
     </Screen>
   );
 }

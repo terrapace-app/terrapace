@@ -179,7 +179,10 @@ export function generatePlan(input: PlanInput): PlanResult {
     const add = (kind: ReasonKind, label: string, secPerKm: number) => {
       if (Math.abs(u(secPerKm)) >= 0.5) reasons.push({ kind, label, secPerUnit: u(secPerKm) });
     };
-    add('hill', hill > 0 ? `Climbing +${Math.round(r.gainM)} m / −${Math.round(r.lossM)} m` : `Descending −${Math.round(r.lossM)} m / +${Math.round(r.gainM)} m`, hill);
+    const gain = Math.round(r.gainM);
+    const loss = Math.round(r.lossM);
+    const hillLabel = hill > 0 ? `Climbing +${gain} m${loss ? ` / −${loss} m` : ''}` : `Descending −${loss} m${gain ? ` / +${gain} m` : ''}`;
+    add('hill', hillLabel, hill);
     add('altitude', `Altitude ~${Math.round(r.avgAltM ?? 0)} m`, alt);
     add('surface', SURFACES[input.surface].label, surf);
     add('heat', `Heat ${input.tempC}°C, dew point ${dp != null ? Math.round(dp) : '–'}°C`, heat);

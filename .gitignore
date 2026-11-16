@@ -8,3 +8,7 @@ data/
 .env
 .env.*
 !.env.example
+play-service-account.json
+*.keystore
+*.jks
+credentials.json

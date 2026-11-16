@@ -226,7 +226,7 @@ export function NumberField({
           keyboardType={keyboardType}
           placeholder={placeholder}
           placeholderTextColor={p.muted}
-          style={{ flex: 1, color: p.text, fontSize: 18, fontWeight: '600', paddingHorizontal: space.md, paddingVertical: 10, fontVariant: ['tabular-nums'] }}
+          style={{ flex: 1, minWidth: 0, color: p.text, fontSize: 18, fontWeight: '600', paddingHorizontal: space.md, paddingVertical: 10, fontVariant: ['tabular-nums'] }}
         />
         {unit ? <Text style={{ color: p.muted, fontSize: 15, paddingRight: space.md }}>{unit}</Text> : null}
       </View>

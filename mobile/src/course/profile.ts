@@ -5,6 +5,11 @@ export interface CourseProfile {
   distanceKm: number;
   hasElevation: boolean;
   points: [number, number][];
+  /**
+   * [lat, lon] for each entry in `points` (same spacing). Kept only on the phone so the course can be
+   * exported to Garmin; absent for courses imported before v1 export support or files without positions.
+   */
+  coords?: [number, number][];
   gainM: number;
   lossM: number;
   minM: number;

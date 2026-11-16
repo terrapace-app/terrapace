@@ -1,9 +1,12 @@
 import { useState } from 'react';
-import { View } from 'react-native';
+import { Platform, View } from 'react-native';
 import Svg, { Line, Path, Text as SvgText } from 'react-native-svg';
 import { usePalette } from '../storage/store';
 import type { Units } from '../pacing/units';
 import { kmToUnit } from '../pacing/units';
+
+/** Native SVG text uses the system font by default; web needs an explicit sans-serif. */
+const CHART_FONT = Platform.OS === 'web' ? 'system-ui, -apple-system, Roboto, sans-serif' : undefined;
 
 /**
  * Elevation profile. `points` are [courseKm, elevationM]; the x-axis is labelled in plan
@@ -42,12 +45,12 @@ export function ElevationChart({ points, planKm, units, height = 120, markerKm }
             <Line key={v} x1={pad.l} x2={width - pad.r} y1={Y(v)} y2={Y(v)} stroke={p.border} strokeWidth={1} strokeDasharray="3 4" />
           ))}
           {[lo, hi].map((v) => (
-            <SvgText key={`t${v}`} x={pad.l - 6} y={Y(v) + 4} fontSize={11} fill={p.muted} textAnchor="end">
+            <SvgText key={`t${v}`} x={pad.l - 6} y={Y(v) + 4} fontSize={11} fontFamily={CHART_FONT} fill={p.muted} textAnchor="end">
               {`${Math.round(v)}m`}
             </SvgText>
           ))}
           {ticks.map((f) => (
-            <SvgText key={`x${f}`} x={X(courseKm * f)} y={height - 4} fontSize={11} fill={p.muted} textAnchor={f === 0 ? 'start' : f === 1 ? 'end' : 'middle'}>
+            <SvgText key={`x${f}`} x={X(courseKm * f)} y={height - 4} fontSize={11} fontFamily={CHART_FONT} fill={p.muted} textAnchor={f === 0 ? 'start' : f === 1 ? 'end' : 'middle'}>
               {`${(planU * f).toFixed(planU < 10 ? 1 : 0)}${f === 1 ? ` ${units}` : ''}`}
             </SvgText>
           ))}

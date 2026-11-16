@@ -119,6 +119,14 @@ describe('generatePlan — flat mode (goal is a flat-road time)', () => {
   });
 });
 
+describe('reason labels', () => {
+  it('omits a zero climb or descent from the label', () => {
+    const r = generatePlan({ ...base, course: hillCourse() });
+    const k5 = r.splits[4].reasons.find((x) => x.kind === 'hill')!;
+    expect(k5.label).toBe('Climbing +100 m');
+  });
+});
+
 describe('course mapping and warnings', () => {
   it('stretches a course onto the plan distance and warns when they differ by more than 5%', () => {
     const r = generatePlan({ ...base, course: hillCourse(9) });

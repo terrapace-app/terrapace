@@ -85,7 +85,21 @@ export function buildCourse(parsed: { name: string | null; points: GpxPoint[] },
 
   if (!hasElevation) {
     const distanceKm = totalM / 1000;
-    return { name, sourceFile, distanceKm, hasElevation: false, points: [[0, 0], [distanceKm, 0]], gainM: 0, lossM: 0, minM: 0, maxM: 0 };
+    // No elevation: keep a flat profile, plus positions every ~50 m so the route can still be exported.
+    const step = Math.max(1, Math.round(pts.length / Math.max(2, totalM / STORE_STEP_M)));
+    const idx = pts.map((_, k) => k).filter((k) => k % step === 0 || k === pts.length - 1);
+    return {
+      name,
+      sourceFile,
+      distanceKm,
+      hasElevation: false,
+      points: idx.map((k) => [Math.round(cum[k]) / 1000, 0] as [number, number]),
+      coords: idx.map((k) => [+pts[k].lat.toFixed(6), +pts[k].lon.toFixed(6)] as [number, number]),
+      gainM: 0,
+      lossM: 0,
+      minM: 0,
+      maxM: 0,
+    };
   }
 
   // Elevation at each original point, filling gaps by interpolating between known neighbours.
@@ -94,13 +108,15 @@ export function buildCourse(parsed: { name: string | null; points: GpxPoint[] },
   // Resample onto an even distance grid.
   const n = Math.max(2, Math.floor(totalM / RESAMPLE_M) + 1);
   const grid: number[] = [];
+  const gridPos: [number, number][] = [];
   let j = 0;
   for (let k = 0; k < n; k++) {
     const d = k === n - 1 ? totalM : k * RESAMPLE_M;
     while (j < cum.length - 2 && cum[j + 1] < d) j++;
     const span = cum[j + 1] - cum[j];
-    const t = span > 0 ? (d - cum[j]) / span : 0;
-    grid.push(ele[j] + (ele[j + 1] - ele[j]) * Math.max(0, Math.min(1, t)));
+    const t = Math.max(0, Math.min(1, span > 0 ? (d - cum[j]) / span : 0));
+    grid.push(ele[j] + (ele[j + 1] - ele[j]) * t);
+    gridPos.push([pts[j].lat + (pts[j + 1].lat - pts[j].lat) * t, pts[j].lon + (pts[j + 1].lon - pts[j].lon) * t]);
   }
 
   // Centred moving average over SMOOTH_WINDOW_M.
@@ -119,9 +135,9 @@ export function buildCourse(parsed: { name: string | null; points: GpxPoint[] },
 
   // Store at a coarser spacing to keep saved plans small.
   const every = Math.max(1, Math.round(STORE_STEP_M / RESAMPLE_M));
-  const points: [number, number][] = fine
-    .filter((_, k) => k % every === 0 || k === fine.length - 1)
-    .map(([d, e]) => [Math.round(d * 1000) / 1000, Math.round(e * 10) / 10]);
+  const keep = (k: number) => k % every === 0 || k === fine.length - 1;
+  const points: [number, number][] = fine.filter((_, k) => keep(k)).map(([d, e]) => [Math.round(d * 1000) / 1000, Math.round(e * 10) / 10]);
+  const coords: [number, number][] = gridPos.filter((_, k) => keep(k)).map(([la, lo]) => [+la.toFixed(6), +lo.toFixed(6)]);
 
   return {
     name,
@@ -129,6 +145,7 @@ export function buildCourse(parsed: { name: string | null; points: GpxPoint[] },
     distanceKm: totalM / 1000,
     hasElevation: true,
     points,
+    coords,
     gainM: Math.round(gainM),
     lossM: Math.round(lossM),
     minM: Math.round(Math.min(...smooth)),

@@ -7,6 +7,7 @@ import { Icon, type IconName } from '../components/Icon';
 import { Button, Card, EmptyState, IconButton, Screen, T } from '../components/ui';
 import { formatDistance, formatDuration, formatPace, paceToUnit } from '../pacing/units';
 import { displayName } from '../storage/defaults';
+import { peekPendingCourse } from '../storage/pendingImport';
 import { usePalette, useStore } from '../storage/store';
 import type { SavedPlan } from '../storage/types';
 import { MIN_TOUCH, radius, space } from '../theme/tokens';
@@ -17,6 +18,7 @@ export default function Plans() {
   const [menuFor, setMenuFor] = useState<SavedPlan | null>(null);
 
   if (!settings.disclaimerAcceptedAt) return <Redirect href="/welcome" />;
+  if (peekPendingCourse()) return <Redirect href="/plan/new" />;
 
   const confirmDelete = (plan: SavedPlan) =>
     confirmAction({
@@ -56,6 +58,7 @@ export default function Plans() {
         actions={[
           { icon: 'gps', label: 'Start run', onPress: (x) => router.push(`/run/${x.id}`) },
           { icon: 'edit', label: 'Edit', onPress: (x) => router.push(`/plan/${x.id}`) },
+          { icon: 'upload', label: 'Export for Garmin', onPress: (x) => router.push(`/export/${x.id}`) },
           {
             icon: 'copy',
             label: 'Duplicate',

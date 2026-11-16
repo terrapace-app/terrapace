@@ -34,7 +34,12 @@ export function sanitizePlan(raw: unknown): SavedPlan | null {
     tempC: numOrNull(p.tempC),
     humidityPct: numOrNull(p.humidityPct),
     altitudeM: numOrNull(p.altitudeM),
-    course: courseOk ? course : null,
+    course: courseOk
+      ? {
+          ...course,
+          coords: Array.isArray(course.coords) && course.coords.length === course.points.length ? course.coords : undefined,
+        }
+      : null,
     createdAt: isNum(p.createdAt) ? p.createdAt : Date.now(),
     updatedAt: isNum(p.updatedAt) ? p.updatedAt : Date.now(),
   };

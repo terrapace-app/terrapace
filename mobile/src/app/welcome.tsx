@@ -9,7 +9,7 @@ import { DISCLAIMER } from '../content/legal';
 
 const POINTS: { icon: IconName; title: string; body: string }[] = [
   { icon: 'flag', title: 'Plan any race', body: '5K to ultra, road or trail, with your goal time.' },
-  { icon: 'mountain', title: 'Splits that fit the course', body: 'Import a GPX file. Each split is adjusted for hills, heat, altitude and surface, with the reason shown.' },
+  { icon: 'mountain', title: 'Splits that fit the course', body: 'Import GPX from your trail app or watch. Each split is adjusted for hills, heat, altitude and surface, with the reason shown.' },
   { icon: 'gps', title: 'Run with your plan', body: 'Live target pace and time ahead or behind, using GPS on your phone.' },
 ];
 

@@ -48,6 +48,8 @@ function Navigator() {
         <Stack.Screen name="settings" options={{ title: 'Settings' }} />
         <Stack.Screen name="privacy" options={{ title: 'Privacy policy' }} />
         <Stack.Screen name="methods" options={{ title: 'How pacing works' }} />
+        <Stack.Screen name="export/[id]" options={{ title: 'Export for Garmin' }} />
+        <Stack.Screen name="import" options={{ title: 'Import GPX', gestureEnabled: false }} />
       </Stack>
     </>
   );
