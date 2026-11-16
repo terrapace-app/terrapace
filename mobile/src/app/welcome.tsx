@@ -21,7 +21,7 @@ export default function Welcome() {
     <View style={{ flex: 1, backgroundColor: p.bg, paddingTop: insets.top }}>
       <Screen>
         <T kind="title" style={{ fontSize: 34, marginTop: space.xl }}>
-          Pace<T kind="title" style={{ fontSize: 34, color: p.accentText }}>IQ</T>
+          Terra<T kind="title" style={{ fontSize: 34, color: p.accentText }}>Pace</T>
         </T>
         <T kind="secondary" style={{ marginBottom: space.xl, marginTop: space.xs }}>
           Race-day pacing plans that adapt to your course and conditions.

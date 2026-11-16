@@ -41,7 +41,7 @@ function Navigator() {
           contentStyle: { backgroundColor: p.bg },
         }}
       >
-        <Stack.Screen name="index" options={{ title: 'PaceIQ' }} />
+        <Stack.Screen name="index" options={{ title: 'TerraPace' }} />
         <Stack.Screen name="welcome" options={{ headerShown: false, gestureEnabled: false }} />
         <Stack.Screen name="plan/[id]" options={{ title: 'Race plan' }} />
         <Stack.Screen name="run/[id]" options={{ title: 'Run', gestureEnabled: false }} />

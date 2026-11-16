@@ -23,11 +23,11 @@ export const PRIVACY_SECTIONS: { title: string; body: string }[] = [
   },
   {
     title: 'Files you import',
-    body: 'When you import a GPX file — from the file picker or by sharing it to PaceIQ from another app — it is read on your phone. A simplified copy of the route (one point about every 50 m: position and elevation) is saved with your plan, only on this phone, so that it can be exported again as a course file. It is never uploaded.',
+    body: 'When you import a GPX file — from the file picker or by sharing it to TerraPace from another app — it is read on your phone. A simplified copy of the route (one point about every 50 m: position and elevation) is saved with your plan, only on this phone, so that it can be exported again as a course file. It is never uploaded.',
   },
   {
     title: 'Files you export',
-    body: 'When you export a course (GPX or FIT), PaceIQ creates the file on your phone and opens your phone’s share menu. The file goes only where you choose to send it, for example your own Google Drive or email.',
+    body: 'When you export a course (GPX or FIT), TerraPace creates the file on your phone and opens your phone’s share menu. The file goes only where you choose to send it, for example your own Google Drive or email.',
   },
   {
     title: 'Internet',

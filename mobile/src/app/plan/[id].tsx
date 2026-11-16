@@ -330,7 +330,7 @@ function Setup({
         ) : (
           <>
             <T kind="secondary" style={{ marginBottom: space.md }}>
-              Import GPX from your trail app, watch or route planner (export or share the route as a .gpx file) to shape splits around the hills. You can also share a .gpx file straight to PaceIQ from another app.
+              Import GPX from your trail app, watch or route planner (export or share the route as a .gpx file) to shape splits around the hills. You can also share a .gpx file straight to TerraPace from another app.
             </T>
             <Button kind="secondary" icon="upload" title={importing ? 'Reading file…' : 'Import GPX file'} onPress={importGpx} disabled={importing} />
           </>

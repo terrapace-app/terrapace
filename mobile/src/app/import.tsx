@@ -39,7 +39,7 @@ export default function ImportScreen() {
         if (alive)
           setError(
             e instanceof GpxError
-              ? `${e.message} In your trail app, export the route as a .gpx file and share it to PaceIQ again.`
+              ? `${e.message} In your trail app, export the route as a .gpx file and share it to TerraPace again.`
               : `This file could not be read.\n\nDetails: ${e instanceof Error ? e.message : String(e)}`,
           );
       }

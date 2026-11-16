@@ -113,7 +113,7 @@ export function encodeFitCourse(input: FitCourseInput): Uint8Array {
 
   // course: sport=running(1), name
   define(1, 31, [[4, ENUM], [5, STRING, 24]]);
-  data(1, [1, input.name || 'PaceIQ course']);
+  data(1, [1, input.name || 'TerraPace course']);
 
   // lap summarising the whole course
   define(2, 19, [[253, UINT32], [2, UINT32], [3, SINT32], [4, SINT32], [5, SINT32], [6, SINT32], [7, UINT32], [8, UINT32], [9, UINT32]]);

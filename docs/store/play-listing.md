@@ -1,9 +1,9 @@
-# Google Play store listing: PaceIQ (draft)
+# Google Play store listing: TerraPace (draft)
 
-> **Name decision pending.** "PaceIQ" is already used by an iPhone pace calculator, and "Pace IQ" by a horse-training app on both stores. Google Play allows duplicate names, but it's a confusion and trademark risk. If you rename, swap the name below and in `mobile/app.json` (`name`) and `mobile/src/config.ts` (`APP_NAME`). Names checked as clear on both stores (2026-11-16): **ContourPace, TerraPace, Hillwise, Racegrade, Elevapace**.
+> Name **TerraPace** chosen 2026-11-16. No app with this name on Google Play or the App Store (store searches); run a trademark check at tmsearch.uspto.gov and euipo.europa.eu before production.
 
 ## App name (max 30)
-PaceIQ: Race Pace Planner
+TerraPace: Race Pace Planner
 
 ## Short description (max 80)
 Race splits that adapt to hills, heat, altitude and trail. Offline, no account.
@@ -11,7 +11,7 @@ Race splits that adapt to hills, heat, altitude and trail. Offline, no account.
 ## Full description (max 4000)
 Know exactly what pace to run on every kilometre or mile of your race.
 
-PaceIQ turns your goal time into a split-by-split pace plan for the course you're actually running, whether that's a hilly marathon, a summer half or a mountain trail race. Every split shows how fast to go and why.
+TerraPace turns your goal time into a split-by-split pace plan for the course you're actually running, whether that's a hilly marathon, a summer half or a mountain trail race. Every split shows how fast to go and why.
 
 PLAN ANY RACE
 • 5K, 10K, half marathon, marathon, or any custom or trail distance
@@ -19,7 +19,7 @@ PLAN ANY RACE
 • Your goal time, or a flat-road time to predict a hilly course
 
 SPLITS THAT FIT THE COURSE
-• Import GPX from your trail app, watch or route planner, or share a .gpx file straight to PaceIQ
+• Import GPX from your trail app, watch or route planner, or share a .gpx file straight to TerraPace
 • Slower targets on climbs and faster ones on descents, without banking too much time downhill
 • Adjustments for heat and humidity, altitude, and trail surface (packed, technical, soft ground)
 • Tap any split to see the reason: "Climbing +42 m: +18 s/km"
@@ -39,9 +39,9 @@ TRANSPARENT AND PRIVATE
 • No account, no ads, no tracking. Your plans stay on your phone
 • Works offline
 
-PaceIQ gives pacing estimates, not medical advice. Listen to your body, especially in heat and at altitude.
+TerraPace gives pacing estimates, not medical advice. Listen to your body, especially in heat and at altitude.
 
-Garmin and Garmin Connect are trademarks of Garmin Ltd. PaceIQ is not affiliated with or endorsed by Garmin.
+Garmin and Garmin Connect are trademarks of Garmin Ltd. TerraPace is not affiliated with or endorsed by Garmin.
 
 ## Category and tags
 - App category: **Health & Fitness**

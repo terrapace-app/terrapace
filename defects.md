@@ -1,4 +1,4 @@
-# defects.md — PaceIQ Mobile bug log
+# defects.md — TerraPace Mobile bug log
 
 Every bug goes here: the ones the user reports (**U-###**) and the ones found in self-check (**S-###**).
 **Re-check every entry before each "ready to test".** Each has a check that now prevents it.

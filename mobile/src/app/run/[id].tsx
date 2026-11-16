@@ -154,7 +154,7 @@ function Run({ planId }: { planId: string }) {
         </Card>
         {permission === 'denied' && (
           <Banner title="Location permission is off">
-            PaceIQ needs location while you run to measure distance and pace. Turn it on for PaceIQ in your phone’s settings, then try again.
+            TerraPace needs location while you run to measure distance and pace. Turn it on for TerraPace in your phone’s settings, then try again.
           </Banner>
         )}
         {permission === 'denied' && <Button kind="secondary" title="Open phone settings" onPress={() => Linking.openSettings()} style={{ marginBottom: space.md }} />}
@@ -164,13 +164,13 @@ function Run({ planId }: { planId: string }) {
           <Row style={{ alignItems: 'flex-start', gap: space.md }}>
             <Icon name="gps" color={p.accentText} />
             <T kind="secondary" style={{ flex: 1 }}>
-              PaceIQ uses your location only during this run, to measure distance and pace. It stays on your phone and is not saved after the run.
+              TerraPace uses your location only during this run, to measure distance and pace. It stays on your phone and is not saved after the run.
             </T>
           </Row>
           <Row style={{ alignItems: 'flex-start', gap: space.md, marginTop: space.md }}>
             <Icon name="info" color={p.textSecondary} />
             <T kind="secondary" style={{ flex: 1 }}>
-              Keep PaceIQ open while you run — the screen stays on. If you switch apps or lock the phone, GPS pauses until you come back.
+              Keep TerraPace open while you run — the screen stays on. If you switch apps or lock the phone, GPS pauses until you come back.
             </T>
           </Row>
         </Card>
@@ -211,7 +211,7 @@ function Run({ planId }: { planId: string }) {
   );
 }
 
-const AWAKE_TAG = 'paceiq-run';
+const AWAKE_TAG = 'terrapace-run';
 
 /** Keeps the screen on during a run. Never throws: some devices/browsers have no wake lock. */
 function useScreenAwake() {
@@ -281,8 +281,8 @@ function Live({
         {waiting && !paused && <Banner kind="info" title="Waiting for GPS…">Stand still outdoors with a clear view of the sky for a few seconds.</Banner>}
         {gpsError && <Banner title="GPS problem">{gpsError}</Banner>}
         {gapWarning && (
-          <Banner title="GPS paused while PaceIQ was in the background">
-            Distance during that time may be missing. Keep PaceIQ on screen while you run.
+          <Banner title="GPS paused while TerraPace was in the background">
+            Distance during that time may be missing. Keep TerraPace on screen while you run.
           </Banner>
         )}
         {gapWarning && <Button kind="secondary" title="OK" onPress={onDismissGap} style={{ marginBottom: space.md }} />}

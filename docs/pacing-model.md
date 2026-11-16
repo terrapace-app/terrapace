@@ -1,4 +1,4 @@
-# PaceIQ pacing model (v1)
+# TerraPace pacing model (v1)
 
 Code: `mobile/src/pacing/factors.ts` (factors) and `mobile/src/pacing/plan.ts` (splits).
 Tests: `mobile/src/pacing/__tests__/`. The in-app summary is `mobile/src/content/methods.ts`; keep it in sync with this file.
@@ -12,14 +12,14 @@ Every factor is a multiplier on **flat, cool, sea-level, paved-road pace** (1.00
 | 0 … +10% | `1 + 3.75 × i` (+3.75% pace per 1% grade) | Daniels' rule: 12–15 s/mile per 1% uphill. At 6:00/mile that is 3.3–4.2%; we use the midpoint. |
 | −10% … 0 | `1 + 2.2 × i` (−2.2% per 1% grade) | Daniels' rule: ~8 s/mile back per 1% downhill. At 6:00/mile that is 2.2%. |
 | > +10% | `f(0.10) × Cr(i) / Cr(0.10)` | Minetti et al. 2002, energy cost of running Cr(i) |
-| −20% … −10% | held at `f(−0.10)` = 0.78 | PaceIQ choice (see below) |
+| −20% … −10% | held at `f(−0.10)` = 0.78 | TerraPace choice (see below) |
 | < −20% | `f(−0.10) × Cr(i) / Cr(−0.20)` | Minetti 2002: cost rises again past the minimum near −20% |
 
 `Cr(i) = 155.4 i⁵ − 30.4 i⁴ − 43.3 i³ + 46.3 i² + 19.5 i + 3.6` (J·kg⁻¹·m⁻¹, valid −0.45…+0.45).
 
 **Why not pure Minetti everywhere?** Minetti gives equal-*energy* pace. On road-race grades it would tell a runner to go ~5% faster per 1% of downhill, which means banking 25 s/mile on Boston's early downhills. That is the classic quad-wrecking mistake. Daniels' rule comes from real race splits, including Boston, and is gentler. Minetti is used only where Daniels' linear rule stops making sense (steep trail climbs, where people power-hike).
 
-**Why hold the downhill benefit between −10% and −20%?** On steep descents runners are limited by braking, footing and eccentric muscle load, not by energy. This is a **PaceIQ estimate**, not a measured value.
+**Why hold the downhill benefit between −10% and −20%?** On steep descents runners are limited by braking, footing and eccentric muscle load, not by energy. This is a **TerraPace estimate**, not a measured value.
 
 **Integration:** each split is evaluated in 100 m substeps and the factors are averaged, so rolling terrain inside a split counts (up-and-down costs more than flat).
 
@@ -56,9 +56,9 @@ With a GPX that has elevation, altitude is evaluated per 100 m substep. Without 
 | Surface | Factor | Status |
 |---|---|---|
 | Road / track | 1.00 | baseline |
-| Packed dirt / gravel | 1.03 | PaceIQ estimate |
-| Rocky / rooty singletrack | 1.10 | PaceIQ estimate |
-| Sand / mud / scree | 1.25 | PaceIQ estimate, deliberately below the lowest published sand cost |
+| Packed dirt / gravel | 1.03 | TerraPace estimate |
+| Rocky / rooty singletrack | 1.10 | TerraPace estimate |
+| Sand / mud / scree | 1.25 | TerraPace estimate, deliberately below the lowest published sand cost |
 
 Published sand running costs: 1.6× hard ground (Lejeune, Willems & Heglund 1998, *J Exp Biol* 201:2071–2080); up to 1.34× (Davies & Mackinnon 2006); up to 1.8× (Zamparo et al. 1992). Runners on soft ground usually shorten their stride and accept a higher effort rather than slowing by the full cost ratio, so we stay below these values.
 

@@ -60,7 +60,7 @@ export default function ExportScreen() {
     <Screen>
       <Stack.Screen options={{ title: 'Export for Garmin' }} />
       <T kind="secondary" style={{ marginBottom: space.md }}>
-        {`Export "${displayName(plan)}" as a course with your planned pace built in: each point on the route is timed to PaceIQ's splits, and every split is marked with its target pace.`}
+        {`Export "${displayName(plan)}" as a course with your planned pace built in: each point on the route is timed to TerraPace's splits, and every split is marked with its target pace.`}
       </T>
 
       {problem === 'no-course' && (
@@ -103,7 +103,7 @@ export default function ExportScreen() {
         </Card>
       ))}
       <T kind="caption">
-        Garmin and Garmin Connect are trademarks of Garmin Ltd. PaceIQ is not affiliated with or endorsed by Garmin. Your file is created on this phone and only goes where you send it.
+        Garmin and Garmin Connect are trademarks of Garmin Ltd. TerraPace is not affiliated with or endorsed by Garmin. Your file is created on this phone and only goes where you send it.
       </T>
     </Screen>
   );

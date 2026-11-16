@@ -92,8 +92,8 @@ export function buildGpx(plan: SavedPlan, start = plannedStart()): string {
   const ele = (m: number | null) => (m == null ? '' : `<ele>${m.toFixed(1)}</ele>`);
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
-    '<gpx version="1.1" creator="PaceIQ" xmlns="http://www.topografix.com/GPX/1/1">',
-    `<metadata><name>${xml(name)}</name><desc>${xml(`PaceIQ plan · goal ${Math.floor(plan.goalSec / 3600)}:${String(Math.floor((plan.goalSec % 3600) / 60)).padStart(2, '0')}:${String(plan.goalSec % 60).padStart(2, '0')}. Timestamps follow the planned pace.`)}</desc></metadata>`,
+    '<gpx version="1.1" creator="TerraPace" xmlns="http://www.topografix.com/GPX/1/1">',
+    `<metadata><name>${xml(name)}</name><desc>${xml(`TerraPace plan · goal ${Math.floor(plan.goalSec / 3600)}:${String(Math.floor((plan.goalSec % 3600) / 60)).padStart(2, '0')}:${String(plan.goalSec % 60).padStart(2, '0')}. Timestamps follow the planned pace.`)}</desc></metadata>`,
     ...[...marks, finish].map((m) => `<wpt lat="${m.lat.toFixed(6)}" lon="${m.lon.toFixed(6)}">${ele(m.altM)}<time>${iso(m.elapsedSec)}</time><name>${xml(m.name)}</name><desc>${xml(m.desc)}</desc><type>Generic</type></wpt>`),
     `<trk><name>${xml(name)}</name><type>running</type><trkseg>`,
     ...route.map((r) => `<trkpt lat="${r.lat.toFixed(6)}" lon="${r.lon.toFixed(6)}">${ele(r.altM)}<time>${iso(r.elapsedSec)}</time></trkpt>`),
@@ -118,6 +118,6 @@ export function exportFileBase(plan: SavedPlan): string {
     displayName(plan)
       .replace(/[^A-Za-z0-9]+/g, '-')
       .replace(/^-+|-+$/g, '')
-      .slice(0, 40) || 'paceiq-plan'
+      .slice(0, 40) || 'terrapace-plan'
   );
 }

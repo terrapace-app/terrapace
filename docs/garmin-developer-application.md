@@ -6,7 +6,7 @@ Garmin expects a business applicant, a public website and a public privacy polic
 
 ## Before you apply
 1. Have a public privacy policy URL (Phase 6 hosts one for the app).
-2. Have a website or landing page for PaceIQ. A simple GitHub Pages page is enough to start.
+2. Have a website or landing page for TerraPace. A simple GitHub Pages page is enough to start.
 3. Decide the applicant name: your legal name or business name.
 4. Have a contact email you check regularly.
 
@@ -17,18 +17,18 @@ Garmin expects a business applicant, a public website and a public privacy polic
 - **Website:** [https://…]
 - **Contact:** [email]
 - **Country:** [country]
-- **App:** PaceIQ, an Android app on Google Play (iOS planned)
+- **App:** TerraPace, an Android app on Google Play (iOS planned)
 
-## What PaceIQ does
-PaceIQ is a race-pacing app for road and trail runners. A runner enters a race distance and goal time and imports the course as a GPX file. PaceIQ then produces a per-kilometre or per-mile pace plan adjusted for hills, heat, altitude and trail surface, and shows the reason for each adjustment. Runners use the plan during the race with live GPS on their phone.
+## What TerraPace does
+TerraPace is a race-pacing app for road and trail runners. A runner enters a race distance and goal time and imports the course as a GPX file. TerraPace then produces a per-kilometre or per-mile pace plan adjusted for hills, heat, altitude and trail surface, and shows the reason for each adjustment. Runners use the plan during the race with live GPS on their phone.
 
 Version 1 is free, works offline, and stores everything on the user's phone. It has no accounts and no server. Today, runners move plans to Garmin devices by exporting a GPX or FIT course file and importing it into Garmin Connect by hand.
 
 ## Why we're applying
 We want to replace the manual export/import with a direct, user-authorised connection:
 
-1. **Send courses and pace plans to Garmin Connect.** After the user connects their account, PaceIQ would publish the planned course, with timing that follows the pace plan and split markers, and optionally a structured pace-target workout. It then appears in Garmin Connect and syncs to the watch.
-2. **Read completed runs** (optional, after the race). PaceIQ would compare the actual splits with the plan and show where the runner gained or lost time.
+1. **Send courses and pace plans to Garmin Connect.** After the user connects their account, TerraPace would publish the planned course, with timing that follows the pace plan and split markers, and optionally a structured pace-target workout. It then appears in Garmin Connect and syncs to the watch.
+2. **Read completed runs** (optional, after the race). TerraPace would compare the actual splits with the plan and show where the runner gained or lost time.
 
 ## Data we would access, and why
 | Data | Purpose | Retention |
@@ -44,7 +44,7 @@ We would **not** request sleep, stress, body composition, women's health, or oth
 - **Storage:** tokens are stored in the platform's secure storage (Android Keystore / iOS Keychain). Any server component would encrypt data in transit (TLS) and at rest.
 - **Deletion:** users can delete all their data from inside the app.
 - **Privacy policy:** [URL]. It will be updated to describe the Garmin connection before the feature ships.
-- **Attribution:** we will follow Garmin's brand and attribution guidelines, and the app will say PaceIQ is not affiliated with Garmin.
+- **Attribution:** we will follow Garmin's brand and attribution guidelines, and the app will say TerraPace is not affiliated with Garmin.
 
 ## Timeline
 - v1 (now): offline app with manual GPX/FIT course export.

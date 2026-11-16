@@ -1,7 +1,7 @@
 /**
  * Routes files opened from other apps:
- * - "Open with PaceIQ" on a .gpx file arrives as a content:// or file:// URI.
- * - "Share → PaceIQ" arrives through expo-sharing's `expo-sharing` host.
+ * - "Open with TerraPace" on a .gpx file arrives as a content:// or file:// URI.
+ * - "Share → TerraPace" arrives through expo-sharing's `expo-sharing` host.
  * Everything else passes through unchanged.
  */
 export function redirectSystemPath({ path }: { path: string; initial: boolean }): string {

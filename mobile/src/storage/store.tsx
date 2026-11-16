@@ -5,6 +5,7 @@ import { type Palette, dark, light } from '../theme/tokens';
 import { deserializePlans, deserializeSettings, duplicateOf, serializePlans } from './serialize';
 import { DEFAULT_SETTINGS, type SavedPlan, type Settings } from './types';
 
+// Internal storage keys keep the app's original working name so data saved by earlier builds isn't lost.
 const KEYS = { plans: 'paceiq.plans', settings: 'paceiq.settings' } as const;
 
 interface Store {
@@ -50,7 +51,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     writeQueue.current = writeQueue.current
       .then(() => AsyncStorage.setItem(key, value))
       .catch(() => {
-        Alert.alert('Could not save', 'Your phone did not let PaceIQ save this change. Check that your device has free storage, then try again.');
+        Alert.alert('Could not save', 'Your phone did not let TerraPace save this change. Check that your device has free storage, then try again.');
       });
   }, []);
 

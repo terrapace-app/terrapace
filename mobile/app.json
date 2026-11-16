@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "PaceIQ",
-    "slug": "paceiq",
+    "name": "TerraPace",
+    "slug": "terrapace",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "scheme": "paceiq",
+    "scheme": "terrapace",
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": false,
@@ -73,7 +73,7 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "PaceIQ uses your location only while a run is active, to measure distance and pace. Your location never leaves your phone.",
+          "locationWhenInUsePermission": "TerraPace uses your location only while a run is active, to measure distance and pace. Your location never leaves your phone.",
           "isIosBackgroundLocationEnabled": false,
           "isAndroidBackgroundLocationEnabled": false,
           "isAndroidForegroundServiceEnabled": false

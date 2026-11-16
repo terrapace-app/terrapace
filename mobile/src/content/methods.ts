@@ -26,7 +26,7 @@ export const METHODS: { title: string; body: string; source: string }[] = [
   },
   {
     title: 'Surface',
-    body: 'Road ×1.00, packed dirt or gravel ×1.03, rocky or rooty singletrack ×1.10, sand, mud or scree ×1.25. Only sand has been measured in the lab (1.3–1.8× energy cost); the other values are PaceIQ estimates.',
+    body: 'Road ×1.00, packed dirt or gravel ×1.03, rocky or rooty singletrack ×1.10, sand, mud or scree ×1.25. Only sand has been measured in the lab (1.3–1.8× energy cost); the other values are TerraPace estimates.',
     source: 'Lejeune et al. 1998, J Exp Biol 201:2071–2080 (sand 1.6×); Davies & Mackinnon 2006 (up to 1.34×); Zamparo et al. 1992 (up to 1.8×).',
   },
   {

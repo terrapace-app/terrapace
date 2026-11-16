@@ -8,10 +8,10 @@ describe('incoming GPX routing', () => {
     expect(redirectSystemPath({ path: 'file:///sdcard/Download/run.gpx', initial: false })).toMatch(/^\/import\?uri=/);
   });
   it('routes shares from expo-sharing to the importer', () => {
-    expect(redirectSystemPath({ path: 'paceiq://expo-sharing', initial: true })).toBe('/import?share=1');
+    expect(redirectSystemPath({ path: 'terrapace://expo-sharing', initial: true })).toBe('/import?share=1');
   });
   it('leaves normal deep links alone', () => {
     expect(redirectSystemPath({ path: '/plan/abc', initial: true })).toBe('/plan/abc');
-    expect(redirectSystemPath({ path: 'paceiq://settings', initial: false })).toBe('paceiq://settings');
+    expect(redirectSystemPath({ path: 'terrapace://settings', initial: false })).toBe('terrapace://settings');
   });
 });
