@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.expo/
+.aws-sam/
+*.log
+.DS_Store
+data/
+.env
+.env.*
+!.env.example
