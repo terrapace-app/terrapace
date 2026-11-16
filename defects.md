@@ -1,0 +1,19 @@
+# defects.md — PaceIQ Mobile bug log
+
+Every bug goes here: the ones the user reports (**U-###**) and the ones found in self-check (**S-###**).
+**Re-check every entry before each "ready to test".** Each has a check that now prevents it.
+
+| ID | Found | Where | What went wrong | Fix | Prevention check |
+|---|---|---|---|---|---|
+| S-001 | Phase 1 | GPX import | Leftover GPS elevation jitter on a flat course added up to 22 m of fake climb. | 3 m hysteresis on gain/loss totals. | `gpx.test.ts` "smooths GPS noise" (<15 m on a ±3 m noisy flat course) |
+| S-002 | Phase 2 | Plan setup | Clearing the custom distance showed "NaN" in the field. | Pass `null` when the distance isn't a finite number. | Manual: clear the distance field; it must show empty, plus a red "Distance must be…" message |
+| S-003 | Phase 2 | Splits table | "For this race" mode showed "Heat +20s" on every row while each split was 0s vs even. Constant factors were listed and then hidden by the rebalance. | Course mode only lists factors that vary between splits; heat and surface go into the flat-road equivalent. | `plan.test.ts` "only lists reasons that differ between splits" |
+| S-004 | Phase 2 | Splits table (mountain course) | A row read "Hill +343s" while the split was +97s vs even: a large hidden rebalance. | Hill and altitude measured against the course average in course mode. | `plan.test.ts` "keeps the rebalance residual tiny" |
+| S-005 | Phase 2 | Splits header | "VS EVEN" and "WHY" headers touched. | Wider column. | Screenshot check of the splits header |
+| S-006 | Phase 4 | Run mode | The screen-wake lock threw "has not activated yet" when unsupported, crashing the run screen on web. | Fail-safe keep-awake (`isAvailableAsync` plus try/catch). | Run-mode walkthrough with no console errors |
+| S-007 | Phase 4 | Finish / Delete | Native `Alert` does nothing on web, so the confirms were untestable there. | `confirmAction` helper (native Alert on phone, `confirm` on web). | Walkthrough: finish run → summary; delete plan → empty state |
+| S-008 | Phase 5 | Home header | The Settings icon looked like a sun and could be mistaken for a theme toggle. | Redrew it as a gear. | Screenshot check of the home header |
+| S-009 | Phase 5 | Lint | 18 React-compiler lint errors (ref written during render, component defined inside render, setState in effect, impure calls). | Fixed each properly; no rules disabled. | `npm run lint` must report 0 problems |
+
+## Open
+None.
