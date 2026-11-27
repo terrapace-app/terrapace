@@ -125,7 +125,7 @@ export async function startHeroSequence({ section, canvas, still, hud, copy, hin
     hudEls.surf.className = `chip ${Math.round(r.surface) > 0 ? 'up' : ''}`;
   };
 
-  let visible = true, last = performance.now(), drawnKey = '';
+  let visible = true, last = performance.now(), drawnKey = '', onScreen = -1, hudFrame = -2;
   const check = /[?&]selfcheck\b/.test(location.search) ? { frames: N } : null;
   if (check) window.__tp = Object.assign(window.__tp || {}, { hero: check });
 
@@ -142,6 +142,7 @@ export async function startHeroSequence({ section, canvas, still, hud, copy, hin
     const i0 = Math.floor(pos), i1 = Math.min(N - 1, i0 + 1), f = pos - i0;
     const a = nearest(i0), b = nearest(i1);
     const key = `${a}|${b}|${f.toFixed(3)}|${cw}x${ch}`;
+    if (a >= 0) onScreen = (b >= 0 && f > 0.5) ? b : a; // the frame actually visible (may be a loaded neighbour)
     if (key !== drawnKey || dirty) {
       if (a >= 0) {
         drawCover(frames[a], 1);
@@ -152,7 +153,7 @@ export async function startHeroSequence({ section, canvas, still, hud, copy, hin
       drawnKey = key; dirty = false;
     }
     // Overlay: copy, panel, hint (reversible, scroll-linked)
-    if (prev !== shown || !lastHud) {
+    if (prev !== shown || !lastHud || onScreen !== hudFrame) {
       const copyOut = sstep(0.015, 0.07, shown);
       copy.style.opacity = String(1 - copyOut);
       copy.style.transform = `translate3d(0, ${(-40 * copyOut).toFixed(1)}px, 0)`;
@@ -161,7 +162,8 @@ export async function startHeroSequence({ section, canvas, still, hud, copy, hin
       hud.style.opacity = String(hudIn);
       hud.style.transform = `translate3d(0, ${(16 * (1 - hudIn)).toFixed(1)}px, 0)`;
       if (hint) hint.style.opacity = String(1 - sstep(0, 0.03, shown));
-      const fi = Math.round(pos);
+      const fi = onScreen >= 0 ? onScreen : Math.round(pos); // the panel always describes the frame on screen
+      hudFrame = onScreen;
       setHud(meta.u[fi]);
       if (check) Object.assign(check, { frame: fi, u: meta.u[fi], loaded, fmt, started, panel: hudEls.zone.textContent + ' ' + hudEls.grade.textContent });
     }
