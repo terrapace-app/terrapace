@@ -12,3 +12,20 @@ play-service-account.json
 *.keystore
 *.jks
 credentials.json
+
+# Website build outputs
+website/dist/
+website/demo-build/
+website/node_modules/
+website/assets/incoming/*
+!website/assets/incoming/.gitkeep
+website/assets/blender/
+# Local-only working notes (kept on this machine, never public)
+[Cc][Ll][Aa][Uu][Dd][Ee].md
+mobile/[Cc][Ll][Aa][Uu][Dd][Ee].md
+.[Cc][Ll][Aa][Uu][Dd][Ee]/
+mobile/.[Cc][Ll][Aa][Uu][Dd][Ee]/
+legacy/
+todo-today.md
+docs/store/play-submission-guide.md
+docs/original-spec.md
