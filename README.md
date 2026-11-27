@@ -100,4 +100,4 @@ The website build (`cd website && npm run build`) runs the app's test suite and 
 See the [privacy policy](https://terrapace-app.github.io/privacy.html). TerraPace collects no data.
 
 ## Licence
-Not yet chosen. All rights reserved for now.
+© 2026 TerraPace. All rights reserved. Not licensed for reuse.
