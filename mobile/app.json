@@ -69,7 +69,11 @@
       ]
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/favicon.png",
+      "output": "single",
+      "name": "TerraPace demo",
+      "themeColor": "#090A0F",
+      "backgroundColor": "#090A0F"
     },
     "plugins": [
       "expo-router",
@@ -108,6 +112,9 @@
           }
         }
       ]
-    ]
+    ],
+    "experiments": {
+      "baseUrl": "/demo"
+    }
   }
 }

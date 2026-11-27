@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+{{> head}}
+<title>TerraPace — Race splits that fit the course</title>
+<meta name="description" content="TerraPace turns your goal time into a split-by-split race plan adjusted for hills, heat, altitude and trail surface. Coming soon to Google Play.">
+<meta property="og:title" content="TerraPace — Race splits that fit the course">
+<meta property="og:description" content="Split-by-split race plans adjusted for hills, heat, altitude and trail surface.">
+</head>
+<body class="page-home">
+<div class="backdrop" aria-hidden="true"><i class="bd bd-day"></i><i class="bd bd-dawn"></i><i class="bd bd-dusk"></i></div>
+{{> header}}
+<main id="main">
+
+  <section class="hero" data-hero aria-label="TerraPace: pace that changes with the terrain">
+    <div class="hero-stage">
+      <picture>
+        <source media="(max-aspect-ratio: 4/5)" srcset="/assets/img/hero-still-m.webp">
+        <img class="hero-still" src="/assets/img/hero-still.webp" alt="" width="1280" height="720" fetchpriority="high">
+      </picture>
+      <canvas class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-shade"></div>
+      <div class="hud" data-hud role="status" aria-live="off">
+        <div class="hud-row">
+          <span class="hud-zone" data-hud-zone>Road</span>
+          <span class="hud-km"><b data-hud-km>KM 0.0</b> · <span data-hud-grade>Grade 0%</span></span>
+        </div>
+        <div class="hud-pace"><b data-hud-pace>5:12</b><span>/km</span></div>
+        <div class="hud-break">
+          <span>Even <b>5:12</b></span>
+          <span data-hud-hill class="chip">hill ±0:00</span>
+          <span data-hud-surf class="chip">surface ±0:00</span>
+        </div>
+        <p class="hud-note">Example: 1:50 half-marathon goal, 5:12/km even pace. Targets computed with the TerraPace pacing model.</p>
+      </div>
+
+      <div class="hero-copy" data-hero-copy>
+        <p class="eyebrow">Android app · open source</p>
+        <h1><span class="l">Every hill has a pace.</span><span class="l accent">TerraPace knows it.</span></h1>
+        <p class="lede">Split-by-split race plans adjusted for hills, heat, altitude and trail surface — with the reason for every second.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="/try.html">Try it in your browser</a>
+          <a class="btn btn-ghost" href="#features">See how it works</a>
+        </div>
+      </div>
+      <div class="scroll-hint" data-scroll-hint aria-hidden="true"><span>Scroll to run the course</span><i></i></div>
+    </div>
+  </section>
+
+  <section class="features" id="features" data-features aria-label="Features">
+    <div class="features-stage" aria-hidden="true"><canvas></canvas></div>
+    <div class="feature-steps">
+    <article class="feature-step">
+      <div class="feature-text" data-m="up">
+        <p class="eyebrow">Adaptive splits</p>
+        <h2>Splits that change where the course does.</h2>
+        <p>Climbs get more time, descents a little less, and the splits still add up to your goal. Tap any split to see exactly why: <em>“Climbing +27 m: +29 s/km.”</em></p>
+        <ul class="ticks"><li>Hills, heat &amp; humidity, altitude, surface</li><li>Kilometres or miles</li><li>Or enter a flat-road time to predict a hilly course</li></ul>
+      </div>
+      <figure class="phone phone-2d" data-m="phone-r" data-screen="/assets/img/splits.webp"><img src="/assets/img/splits.webp" width="640" height="1385" alt="TerraPace splits screen: goal 1:45:00, elevation chart, and per-kilometre targets with the reason for each." loading="lazy" decoding="async"></figure>
+    </article>
+    <article class="feature-step">
+      <div class="feature-text" data-m="up">
+        <p class="eyebrow">GPX import</p>
+        <h2>Import GPX from your trail app.</h2>
+        <p>Export the route as a .gpx file from your trail app, watch or route planner — or share it straight to TerraPace. The course becomes an elevation profile in seconds.</p>
+        <ul class="ticks"><li>GPS noise smoothed out</li><li>Climb and descent totals</li><li>Read on your phone, never uploaded</li></ul>
+      </div>
+      <figure class="phone phone-2d" data-m="phone-l" data-screen="/assets/img/gpx.webp"><img src="/assets/img/gpx.webp" width="640" height="1385" alt="TerraPace course screen with an imported GPX elevation profile and race-day conditions." loading="lazy" decoding="async"></figure>
+    </article>
+    <article class="feature-step">
+      <div class="feature-text" data-m="up">
+        <p class="eyebrow">Run mode</p>
+        <h2>Big numbers when you need them.</h2>
+        <p>Live GPS run mode shows the target for the split you're in, your current pace, and how far ahead or behind plan you are. The screen stays on; no account needed.</p>
+        <ul class="ticks"><li>Current split target</li><li>Ahead / behind in seconds</li><li>Split-by-split summary at the finish</li></ul>
+      </div>
+      <figure class="phone phone-2d" data-m="phone-r" data-screen="/assets/img/run.webp"><img src="/assets/img/run.webp" width="640" height="1385" alt="TerraPace run mode: KM 1 target 4:52 per km, time behind plan, elapsed time and distance." loading="lazy" decoding="async"></figure>
+    </article>
+    <article class="feature-step">
+      <div class="feature-text" data-m="up">
+        <p class="eyebrow">Export for Garmin</p>
+        <h2>Take the plan to your watch.</h2>
+        <p>Export your course as a GPX or FIT course file with the planned pace built in and a marker at every split. Import it into Garmin Connect and send it to your watch.</p>
+        <ul class="ticks"><li>Timed to your adaptive splits</li><li>Split markers like “KM5 5:12”</li><li>Step-by-step help in the app</li></ul>
+      </div>
+      <figure class="phone phone-2d" data-m="phone-l" data-screen="/assets/img/export.webp"><img src="/assets/img/export.webp" width="640" height="1385" alt="TerraPace export screen with GPX and FIT course buttons and three steps for Garmin Connect." loading="lazy" decoding="async"></figure>
+    </article>
+    </div>
+  </section>
+
+  <section class="section splits" id="splits" aria-labelledby="splits-title">
+    <div class="section-head" data-m="up">
+      <p class="eyebrow">A real plan</p>
+      <h2 id="splits-title">Watch a plan build itself.</h2>
+      <p>The first 16 kilometres of a TerraPace plan for a hilly half-marathon sample course — goal 1:45:00, 18&nbsp;°C, 70&nbsp;% humidity.</p>
+    </div>
+    <div class="split-table" data-m="scale" data-splits role="table" aria-label="Example TerraPace splits">
+      <div class="split-head" role="row"><span role="columnheader">KM</span><span role="columnheader">Pace</span><span role="columnheader">vs even</span><span role="columnheader">Why</span></div>
+      {{SPLIT_ROWS}}
+    </div>
+  </section>
+
+  <section class="section science" aria-labelledby="science-title">
+    <div class="section-head" data-m="up">
+      <p class="eyebrow">Transparent by design</p>
+      <h2 id="science-title">Built on published research.</h2>
+      <p>Every adjustment is explained in the app, with its source. Where research doesn't exist yet, TerraPace says it's an estimate.</p>
+    </div>
+    <div class="cards">
+      <div class="card" data-m="up"><h3>Hills</h3><p>Coaching data from real race splits for gentle grades; the measured energy cost of running on slopes for steep trail climbs.</p><small>Daniels' Running Formula · Minetti et al. 2002</small></div>
+      <div class="card" data-m="up"><h3>Heat</h3><p>Temperature plus dew point predicts how much to ease off — from no change on a cool day to 10% in dangerous heat.</p><small>Hadley's temperature + dew point guideline</small></div>
+      <div class="card" data-m="up"><h3>Altitude</h3><p>Above 300 m, aerobic capacity drops about 6.3% per 1,000 m, and race pace slows with it.</p><small>Wehrlin &amp; Hallén 2006</small></div>
+      <div class="card" data-m="up"><h3>Surface</h3><p>Packed trail, rocky singletrack and soft ground each get their own factor, kept below the measured cost of running on sand.</p><small>Lejeune et al. 1998 · TerraPace estimates, labelled as such</small></div>
+    </div>
+  </section>
+
+  <section class="section private" aria-labelledby="private-title">
+    <div class="section-head" data-m="up">
+      <p class="eyebrow">Private by default</p>
+      <h2 id="private-title">Your plans stay on your phone.</h2>
+    </div>
+    <ul class="pills" data-m="up">
+      <li>No account</li><li>No ads</li><li>No tracking</li><li>Works offline</li><li>Location used only during a run</li>
+    </ul>
+  </section>
+
+  <section class="section cta-end" aria-labelledby="cta-title">
+    <div class="cta-card" data-m="up">
+      <span class="badge">Open source · Android first</span>
+      <h2 id="cta-title">Run your next race on a plan that knows the course.</h2>
+      <p>Try the full app in your browser — import a sample course, build a plan, and export it for your watch. Or read how it was built.</p>
+      <div class="cta-row center">
+        <a class="btn btn-primary" href="/try.html">Try it in your browser</a>
+        <a class="btn btn-ghost" href="/case-study.html">Read the case study</a>
+      </div>
+      <p class="small">Want it on your Android phone? <a href="/testers.html">Join the tester group</a>.</p>
+    </div>
+  </section>
+</main>
+{{> footer}}
+<script type="module" src="/assets/js/main.js"></script>
+</body>
+</html>

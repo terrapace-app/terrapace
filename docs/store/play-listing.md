@@ -48,7 +48,7 @@ Garmin and Garmin Connect are trademarks of Garmin Ltd. TerraPace is not affilia
 - Tags (choose up to 5 in the Console): Running, Fitness tracker, Workout planner, Marathon training, Trail running
 
 ## Contact details (Play Console → Store settings)
-- Email: **[your support email]** (required, and shown publicly)
+- Email: **terrapaceapp@gmail.com** (required, and shown publicly)
 - Website: [optional, e.g. your GitHub Pages site]
 - Privacy policy: **[hosted URL, see docs/store/play-submission-guide.md step 3]**
 

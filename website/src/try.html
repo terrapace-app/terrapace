@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+{{> head}}
+<title>Try TerraPace in your browser</title>
+<meta name="description" content="Use the real TerraPace app in your browser: create a race plan, import a GPX course, see adaptive splits with reasons, and export a course for Garmin Connect.">
+<meta property="og:title" content="Try TerraPace in your browser">
+</head>
+<body class="page-sub">
+<div class="backdrop" aria-hidden="true"><i class="bd bd-day"></i><i class="bd bd-dawn"></i><i class="bd bd-dusk"></i></div>
+{{> header}}
+<main id="main" class="sub">
+  <section class="sub-hero" data-m="up">
+    <p class="eyebrow">Live demo</p>
+    <h1>Try TerraPace in your browser.</h1>
+    <p class="lede">This is the real app, built for the web from the same code as the Android version. Make a plan, import a sample course, and watch the splits adapt.</p>
+  </section>
+
+  <section class="demo">
+    <figure class="phone phone-live" data-m="scale">
+      <iframe src="/demo/" title="TerraPace app demo" loading="lazy" allow="geolocation" data-demo-frame></iframe>
+    </figure>
+    <div class="demo-notes" data-m="up">
+      <a class="btn btn-primary demo-open" href="/demo/" target="_blank" rel="noopener">Open the demo full screen</a>
+      <h2>Try this</h2>
+      <ol>
+        <li>Tap <b>Create a race plan</b>, pick <b>Half</b>, set a goal time.</li>
+        <li>Download a sample course below, then tap <b>Import GPX file</b>.</li>
+        <li>Add a temperature and humidity, then open <b>Splits</b> and tap any row to see why it changed.</li>
+        <li>Switch <b>My goal time is…</b> to <b>A flat-road time</b> to predict the course instead.</li>
+        <li>Tap <b>Export for Garmin</b> to download a GPX or FIT course.</li>
+      </ol>
+      <h3>Sample courses</h3>
+      <ul class="samples">
+        <li><a href="/assets/samples/rolling-hills-10k.gpx" download>Rolling Hills 10K <span>+94 m</span></a></li>
+        <li><a href="/assets/samples/hilly-half-marathon.gpx" download>Hilly Half Marathon <span>+99 m</span></a></li>
+        <li><a href="/assets/samples/mountain-trail-15k.gpx" download>Mountain Trail 15K <span>+898 m · up to 2,350 m</span></a></li>
+      </ul>
+      <p class="small">Sample courses are synthetic, made for testing — not real races. Your plans stay in this browser's local storage. Run mode asks for your location and works best on a phone outdoors. The Android app adds sharing GPX files straight into TerraPace and keeps the screen on during runs.</p>
+    </div>
+  </section>
+
+  <section class="recording" aria-labelledby="rec-title">
+    <div class="section-head" data-m="up">
+      <p class="eyebrow">Prefer to watch?</p>
+      <h2 id="rec-title">From GPX file to race plan in 18 seconds.</h2>
+      <p>A screen recording of the same flow: a 1:45 half-marathon plan, the hilly sample course, 18&nbsp;°C and 70&nbsp;% humidity, splits with reasons, and the Garmin export.</p>
+    </div>
+    <figure class="phone phone-video" data-m="scale">
+      <video data-demo controls playsinline muted preload="none" poster="/assets/video/demo-poster.webp" width="390" height="844">
+        <source src="/assets/video/demo.mp4" type="video/mp4">
+        Your browser can't play this video.
+      </video>
+    </figure>
+  </section>
+</main>
+{{> footer}}
+<script type="module" src="/assets/js/main.js"></script>
+</body>
+</html>

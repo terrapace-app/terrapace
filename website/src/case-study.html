@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+{{> head}}
+<title>Case study — TerraPace</title>
+<meta name="description" content="How TerraPace was built: a terrain-aware race pacing app for Android and the web, with a sourced pacing model, GPX import, GPS run mode and Garmin course export.">
+<meta property="og:title" content="TerraPace case study">
+</head>
+<body class="page-sub">
+<div class="backdrop" aria-hidden="true"><i class="bd bd-day"></i><i class="bd bd-dawn"></i><i class="bd bd-dusk"></i></div>
+{{> header}}
+<main id="main" class="sub">
+  <section class="sub-hero" data-m="up">
+    <p class="eyebrow">Case study</p>
+    <h1>Pacing that knows the course.</h1>
+    <p class="lede">Turning “what pace do I run on kilometre 14?” into a tested, explainable answer — from first prototype to an Android app, a browser demo and this site.</p>
+  </section>
+
+  <div class="stack">
+    <section class="card" data-m="up">
+      <dl class="cs-facts">
+        <div><dt>Type</dt><dd>Solo product project</dd></div>
+        <div><dt>Platforms</dt><dd>Android · web demo</dd></div>
+        <div><dt>Status</dt><dd>Working app, open source; Play Store release paused</dd></div>
+        <div><dt>Built</dt><dd>November 2026</dd></div>
+      </dl>
+    </section>
+
+    <section class="card" data-m="up">
+      <h2>The problem</h2>
+      <p>Most pace calculators divide your goal time by the distance and give you the same pace for every kilometre. On a hilly marathon or a mountain trail that's wrong in both directions: runners blow up on the climbs or bank time on descents and pay for it later. Heat, altitude and rough ground make it worse. The useful question isn't “what's my average pace?” but <b>“what pace should I run here — and why?”</b></p>
+    </section>
+
+    <section class="card" data-m="up">
+      <h2>The solution</h2>
+      <p>TerraPace turns a goal time and a course into a split-by-split plan:</p>
+      <ul>
+        <li><b>Import the course</b> as a GPX file from any trail app, watch or route planner (or share it straight to the app on Android).</li>
+        <li><b>Adaptive splits</b> adjusted for hills, heat and humidity, altitude and trail surface — and every split shows the reason, in seconds.</li>
+        <li><b>Two ways to read a goal:</b> “for this race” reshapes the splits but still adds up to the goal; “a flat-road time” predicts how long this course will take.</li>
+        <li><b>Run mode</b> with live GPS: target for the current split, current pace, and time ahead or behind plan.</li>
+        <li><b>Export for Garmin:</b> GPX and FIT course files with the planned pace built into the timing and a marker at every split.</li>
+        <li><b>Private by default:</b> no account, no ads, no tracking; plans stay on the device.</li>
+      </ul>
+    </section>
+
+    <section class="card" data-m="up">
+      <h2>My role</h2>
+      <ul>
+        <li><b>Product idea and scope.</b> I defined the problem (even-pace plans ignore the course), set v1 to an offline Android app with no accounts, and cut payments, cloud sync and wearable sync until later.</li>
+        <li><b>Feature priorities.</b> Adaptive splits with a reason for each one came first. GPX import, run mode and the Garmin course export followed, in that order.</li>
+        <li><b>Design decisions.</b> I chose the name TerraPace after a trademark search. I went Android first with the code kept cross-platform, and offline with everything stored on the phone. I set the rule that every adjusted split explains itself in plain words.</li>
+        <li><b>Pacing model research.</b> I required every adjustment to rest on published research, with the source shown in the app. The sources are Daniels' Running Formula (hills), Minetti et al. 2002 (steep grades), Hadley's temperature and dew-point guideline (heat), Wehrlin &amp; Hallén 2006 (altitude) and Lejeune et al. 1998 (soft surfaces). Where no research exists, the app labels the number as an estimate.</li>
+        <li><b>Quality rules.</b> Tests, type-check and lint pass before any release. There is no fake data anywhere (no invented users, ratings or integrations), and privacy is the default: no account, no tracking, and location used only during a run.</li>
+        <li><b>Testing.</b> I tested every build on my own Android phone, reported the bugs I found, and re-tested each fix before moving on.</li>
+        <li><b>What shipped.</b> The project was built in short, reviewed phases. I approved or rejected each one and decided what went into v1 and what waited.</li>
+      </ul>
+    </section>
+
+    <section class="card" data-m="up">
+      <h2>Tech</h2>
+      <ul class="tags">
+        <li>TypeScript</li><li>React Native 0.88</li><li>Expo SDK 58</li><li>Expo Router</li><li>expo-location</li><li>expo-sharing</li><li>react-native-svg</li><li>AsyncStorage</li><li>Jest</li><li>ESLint</li><li>EAS Build</li><li>Expo web export</li><li>HTML · CSS · vanilla JS</li><li>GitHub Pages</li>
+      </ul>
+      <p>The pacing model is a pure TypeScript module with no UI code, so the same maths runs in the app, the tests and the browser demo. The website's hero animation reuses the same hill and surface formulas.</p>
+    </section>
+
+    <section class="card" data-m="up">
+      <h2>Challenges</h2>
+      <div class="challenge">
+        <h3>A “correct” model that gave bad race advice</h3>
+        <p>The well-known energy-cost model for running on slopes (Minetti et al. 2002) would tell a runner to go about 5% faster per 1% of downhill — exactly the early-downhill mistake that wrecks races. TerraPace uses a coaching rule derived from real race splits (Daniels) for gentle grades and switches to the energy-cost curve only for steep trail climbs. Every coefficient and its source is documented, and values without research behind them are labelled as estimates.</p>
+      </div>
+      <div class="challenge">
+        <h3>Explaining every second</h3>
+        <p>The first version of the “why” column could read “Hill +343 s” on a split that was only 97 s slower, because a hidden rebalancing step absorbed the rest. The fix measures hills and altitude against the course's own average, so the listed reasons always add up to the split's difference from even pace — and a unit test keeps it that way.</p>
+      </div>
+      <div class="challenge">
+        <h3>GPS noise that looks like hills</h3>
+        <p>A perfectly flat test course reported 22 m of climbing from elevation jitter. Resampling, a 200 m moving average and a 3 m hysteresis on climb totals removed the fake climbing while keeping real hills — again locked in with tests.</p>
+      </div>
+      <div class="challenge">
+        <h3>Garmin export without a vendor SDK</h3>
+        <p>TerraPace writes FIT course files with its own small encoder. Each point on the route is timed to the plan, so a watch's virtual partner follows the adaptive splits. The output was checked with Garmin's official FIT SDK decoder: valid file, no errors.</p>
+      </div>
+      <div class="challenge">
+        <h3>Honest by construction</h3>
+        <p>An automated test fails the build if demo/fake data or third-party brand names creep into the app. The privacy policy on this site is generated from the app's own text, and a test compares the two — which caught a real bug where template code had leaked into the published page.</p>
+      </div>
+    </section>
+
+    <section class="card" data-m="up">
+      <h2>Results</h2>
+      <ul>
+        <li>A working Android app (tested on a real phone through Expo Go) and the same app running in the browser — <a href="/try.html">try it here</a>.</li>
+        <li>{{TEST_COUNT}} automated tests across the pacing model, GPX parsing, GPS tracking, export files, storage and colour contrast; type-check and lint clean.</li>
+        <li>FIT course export validated against Garmin's official decoder.</li>
+        <li>Every pacing coefficient documented with its source, or marked as an estimate.</li>
+        <li>Store listing, privacy policy and Play Console answers prepared; the Google Play release is paused while the project is used as a portfolio piece.</li>
+      </ul>
+      <p class="small">No user numbers are shown here because TerraPace hasn't launched publicly.</p>
+    </section>
+
+    <section class="card" data-m="up">
+      <h2>What's next</h2>
+      <ul>
+        <li>GPS with the screen locked (Android foreground service).</li>
+        <li>Saved run history and plan-vs-actual analysis.</li>
+        <li>Direct Garmin Connect sync, after approval for Garmin's developer program.</li>
+        <li>Google Play closed test, then release; iPhone later.</li>
+      </ul>
+      <div class="cta-row"><a class="btn btn-primary" href="/try.html">Try it in your browser</a><a class="btn btn-ghost" href="{{REPO_URL}}" rel="noopener">Read the source</a></div>
+    </section>
+  </div>
+</main>
+{{> footer}}
+<script type="module" src="/assets/js/main.js"></script>
+</body>
+</html>

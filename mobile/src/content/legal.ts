@@ -5,7 +5,7 @@ export const DISCLAIMER =
   'but every runner and every day is different. Listen to your body, slow down or stop if you feel unwell, and check with a doctor ' +
   'before hard training or racing in heat or at altitude. Watch where you are going — don\'t look at your phone in traffic or on technical ground.';
 
-export const PRIVACY_UPDATED = '16 November 2026';
+export const PRIVACY_UPDATED = '27 November 2026';
 
 /** Plain-language privacy policy; the same text is published at PRIVACY_POLICY_URL (docs/privacy-policy.md). */
 export const PRIVACY_SECTIONS: { title: string; body: string }[] = [

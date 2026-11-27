@@ -1,0 +1,83 @@
+/* TerraPace design tokens — see website/design-system.md. Components use only these. */
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url(/assets/fonts/space-grotesk-latin.woff2) format('woff2');
+  font-weight: 500 700;
+  font-display: swap;
+}
+:root {
+  /* Colour (matches the app's dark palette) */
+  --c-bg: #090a0f;
+  --c-surface: #12151f;
+  --c-surface-2: #181c29;
+  --c-line: #2a3145;
+  --c-text: #f2f3f7;
+  --c-text-2: #c3c8d6;
+  --c-text-3: #959cb0;
+  --c-accent: #ff5500;
+  --c-on-accent: #090a0f;
+  --c-accent-text: #ff7433;
+  --c-trail: #00e676;
+  --c-behind: #ff6b6b;
+  --c-glass: rgba(18, 21, 31, 0.78);
+  --c-glass-line: rgba(255, 255, 255, 0.1);
+  --c-nav: rgba(9, 10, 15, 0.94);
+  --c-panel: rgba(9, 10, 15, 0.9);
+
+  /* Lighting scale (sky/backdrop only) */
+  --sky-dawn-1: #1c2350; --sky-dawn-2: #6b4a7a; --sky-dawn-3: #f0a070;
+  --sky-day-1: #12305a; --sky-day-2: #1f5a8c; --sky-day-3: #0c1a2e;
+  --sky-dusk-1: #2a1240; --sky-dusk-2: #8a3a3a; --sky-dusk-3: #120a1a;
+  --sky-night: #07070d;
+
+  /* Typography */
+  --font: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --t-xs: 0.75rem;
+  --t-sm: 0.875rem;
+  --t-md: 1rem;
+  --t-lg: 1.25rem;
+  --t-xl: 1.5rem;
+  --t-2xl: clamp(1.75rem, 4vw, 2.5rem);
+  --t-3xl: clamp(2.25rem, 6vw, 4.5rem);
+  --t-num: clamp(3rem, 8vw, 4.5rem);
+  --lh-tight: 1.05;
+  --lh-head: 1.1;
+  --lh-body: 1.6;
+  --ls-head: -0.02em;
+  --ls-eyebrow: 0.14em;
+
+  /* Spacing (8 px grid) */
+  --s-half: 4px;
+  --s-1: 8px;
+  --s-2: 16px;
+  --s-3: 24px;
+  --s-4: 32px;
+  --s-6: 48px;
+  --s-8: 64px;
+  --s-12: 96px;
+  --s-16: 128px;
+  --gutter: clamp(16px, 5vw, 96px);
+  --w-text: 760px;
+  --w-page: 1120px;
+  --nav-h: 64px;
+  --touch: 48px;
+
+  /* Radius */
+  --r-sm: 8px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-xl: 32px;
+  --r-pill: 999px;
+
+  /* Elevation */
+  --e-1: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+  --e-2: 0 24px 60px -24px rgba(0, 0, 0, 0.7);
+  --e-glow: 0 12px 32px -12px rgba(255, 85, 0, 0.7);
+
+  /* Motion */
+  --m-fast: 150ms;
+  --m-base: 300ms;
+  --m-slow: 600ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-emph: cubic-bezier(0.16, 1, 0.3, 1);
+}

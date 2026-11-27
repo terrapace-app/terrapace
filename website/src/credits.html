@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+{{> head}}
+<title>Credits — TerraPace</title>
+<meta name="description" content="Fonts, libraries and 3D assets used on the TerraPace website, with their licences.">
+</head>
+<body class="page-sub">
+<div class="backdrop" aria-hidden="true"><i class="bd bd-day"></i><i class="bd bd-dawn"></i><i class="bd bd-dusk"></i></div>
+{{> header}}
+<main id="main" class="sub">
+  <section class="sub-hero">
+    <p class="eyebrow">Credits</p>
+    <h1>Built with open tools.</h1>
+    <p class="lede">Every font, library and asset on this site, with its licence.</p>
+  </section>
+  <div class="stack">
+    <section class="card" data-m="up">
+      <h2>Typeface</h2>
+      <dl class="credit-list"><dt>Asset</dt><dd>Space Grotesk, by Florian Karsten</dd><dt>Source</dt><dd><a href="https://fonts.google.com/specimen/Space+Grotesk" rel="noopener">Google Fonts</a></dd><dt>Licence</dt><dd><a href="/assets/fonts/OFL.txt">SIL Open Font License 1.1</a></dd></dl>
+    </section>
+    <section class="card" data-m="up">
+      <h2>3D engine</h2>
+      <dl class="credit-list"><dt>Library</dt><dd>three.js r187 (with its room environment)</dd><dt>Source</dt><dd><a href="https://threejs.org" rel="noopener">threejs.org</a></dd><dt>Licence</dt><dd>MIT</dd></dl>
+    </section>
+    <section class="card" data-m="up">
+      <h2>Hero flythrough</h2>
+      <p>Rendered in Blender by this project's own script. It used these CC0 assets:</p>
+      <dl class="credit-list">
+        <dt>Runner and jog</dt><dd>Universal Base Characters and Universal Animation Library by <a href="https://quaternius.com" rel="noopener">Quaternius</a> (CC0)</dd>
+        <dt>Sunset clouds</dt><dd><a href="https://polyhaven.com/a/belfast_sunset_puresky" rel="noopener">Belfast Sunset (Pure Sky)</a> by Greg Zaal, Dimitrios Savva and Jarod Guest, Poly Haven (CC0)</dd>
+        <dt>Grass</dt><dd><a href="https://polyhaven.com/a/aerial_grass_rock" rel="noopener">Aerial Grass Rock</a> by Rob Tuytel, Poly Haven (CC0)</dd>
+        <dt>Rock</dt><dd><a href="https://polyhaven.com/a/rocky_terrain_02" rel="noopener">Rocky Terrain 02</a> by Amal Kumar, Poly Haven (CC0)</dd>
+        <dt>Trail</dt><dd><a href="https://polyhaven.com/a/rocks_ground_02" rel="noopener">Rocks Ground 02</a> by Rob Tuytel, Poly Haven (CC0)</dd>
+        <dt>Road</dt><dd><a href="https://polyhaven.com/a/asphalt_02" rel="noopener">Asphalt 02</a> by Rob Tuytel, Poly Haven (CC0)</dd>
+      </dl>
+    </section>
+    <section class="card" data-m="up">
+      <h2>Made for this site</h2>
+      <p>The sky, terrain, trees, rocks, running kit, glowing route and the 3D phone are built in code. The phone shows real screenshots of the TerraPace app, and the hero's pace panel uses the app's own pacing model.</p>
+    </section>
+    {{ASSET_CREDITS}}
+  </div>
+</main>
+{{> footer}}
+<script type="module" src="/assets/js/main.js"></script>
+</body>
+</html>

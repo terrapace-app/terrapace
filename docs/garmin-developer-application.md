@@ -8,14 +8,14 @@ Garmin expects a business applicant, a public website and a public privacy polic
 1. Have a public privacy policy URL (Phase 6 hosts one for the app).
 2. Have a website or landing page for TerraPace. A simple GitHub Pages page is enough to start.
 3. Decide the applicant name: your legal name or business name.
-4. Have a contact email you check regularly.
+4. Contact email: terrapaceapp@gmail.com (check it regularly).
 
 ---
 
 ## Company / developer
 - **Name:** [your legal or business name]
 - **Website:** [https://…]
-- **Contact:** [email]
+- **Contact:** terrapaceapp@gmail.com
 - **Country:** [country]
 - **App:** TerraPace, an Android app on Google Play (iOS planned)
 

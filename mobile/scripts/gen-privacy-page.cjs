@@ -1,17 +1,9 @@
 // Generates docs/privacy/index.html from the app's own policy text (single source of truth).
 const fs = require('fs');
-const src = fs.readFileSync('src/content/legal.ts', 'utf8');
-const cfg = fs.readFileSync('src/config.ts', 'utf8');
-const APP_NAME = /APP_NAME = '([^']+)'/.exec(cfg)[1];
-const SUPPORT_EMAIL = /SUPPORT_EMAIL = '([^']*)'/.exec(cfg)[1];
-const updated = /PRIVACY_UPDATED = '([^']+)'/.exec(src)[1];
-const block = src.slice(src.indexOf('PRIVACY_SECTIONS'));
-const sections = [...block.matchAll(/title: '([^']+)',\s*body:\s*(`[^`]*`|'(?:[^'\\]|\\.)*')/g)].map((m) => {
-  let body = m[2].slice(1, -1).replace(/\\'/g, "'");
-  body = body.replace(/\$\{APP_NAME\}/g, APP_NAME).replace(/\$\{SUPPORT_EMAIL \? ` Questions: \$\{SUPPORT_EMAIL\}\.` : ''\}/g, SUPPORT_EMAIL ? ` Questions: ${SUPPORT_EMAIL}.` : '');
-  return { title: m[1], body };
-});
-const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const path = require('path');
+const { readPrivacy, esc } = require('./privacy-sections.cjs');
+
+const { APP_NAME, SUPPORT_EMAIL, updated, sections } = readPrivacy();
 const html = `<!doctype html>
 <html lang="en">
 <head>
@@ -34,10 +26,9 @@ const html = `<!doctype html>
 <h1>${esc(APP_NAME)} <span>Privacy policy</span></h1>
 <p class="updated">Last updated ${esc(updated)}</p>
 ${sections.map((s) => `<section><h2>${esc(s.title)}</h2><p>${esc(s.body)}</p></section>`).join('\n')}
-${SUPPORT_EMAIL ? '' : '<!-- TODO: set SUPPORT_EMAIL in mobile/src/config.ts and regenerate this page -->'}
 </main>
 </body>
 </html>
 `;
-fs.writeFileSync('../docs/privacy/index.html', html);
+fs.writeFileSync(path.join(__dirname, '../../docs/privacy/index.html'), html);
 console.log('sections:', sections.map((s) => s.title).join(', '));

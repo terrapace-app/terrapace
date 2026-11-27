@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+{{> head}}
+<title>Page not found — TerraPace</title>
+<meta name="robots" content="noindex">
+<script>
+  // GitHub Pages has no server-side routing: deep links inside the browser demo land here,
+  // so send them to the demo's start screen.
+  if (location.pathname.indexOf('/demo/') === 0) location.replace('/demo/');
+</script>
+</head>
+<body class="page-sub">
+<div class="backdrop" aria-hidden="true"><i class="bd bd-day"></i><i class="bd bd-dawn"></i><i class="bd bd-dusk"></i></div>
+{{> header}}
+<main id="main" class="sub">
+  <section class="sub-hero">
+    <p class="eyebrow">404</p>
+    <h1>This trail doesn't exist.</h1>
+    <p class="lede">The page you were looking for isn't here.</p>
+    <div class="cta-row center"><a class="btn btn-primary" href="/index.html">Back to TerraPace</a><a class="btn btn-ghost" href="/try.html">Try the demo</a></div>
+  </section>
+</main>
+{{> footer}}
+<script type="module" src="/assets/js/main.js"></script>
+</body>
+</html>

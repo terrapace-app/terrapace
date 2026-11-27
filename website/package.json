@@ -1,0 +1,16 @@
+{
+  "name": "terrapace-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "intake": "node tools/intake.mjs",
+    "preview": "cd dist && python3 -m http.server 8095 --bind 127.0.0.1"
+  },
+  "devDependencies": {
+    "@gltf-transform/cli": "^4.5.1",
+    "esbuild": "^0.28.2",
+    "lighthouse": "^13.6.0",
+    "three": "^0.187.0"
+  }
+}
