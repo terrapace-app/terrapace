@@ -753,7 +753,7 @@ if hair:
 arm.animation_data_create(); arm.animation_data.action = None
 track = arm.animation_data.nla_tracks.new()
 cycle = jog.frame_range[1] - jog.frame_range[0]
-STEP = cycle / 7.0
+STEP = cycle / 12.0  # each output frame advances 1/12 of a stride: smooth legs when scrubbed (user limit)
 strip = track.strips.new("jog", int(jog.frame_range[0]), jog)
 if hasattr(strip, "action_slot") and getattr(jog, "slots", None):
     strip.action_slot = jog.slots[0]

@@ -43,7 +43,12 @@ export async function startHeroSequence({ section, canvas, still, hud, copy, hin
     const img = new Image();
     img.decoding = 'async';
     img.src = url(i);
-    try { await img.decode(); frames[i] = img; loaded++; dirty = true; } catch { /* a missing frame is covered by its neighbours */ }
+    try {
+      await img.decode();
+      // pre-decoded bitmap: drawing it never stalls the scroll on image decoding
+      frames[i] = 'createImageBitmap' in window ? await createImageBitmap(img) : img;
+      loaded++; dirty = true;
+    } catch { /* a missing frame is covered by its neighbours */ }
     inflight--;
   };
   const pickNext = () => {
@@ -78,6 +83,8 @@ export async function startHeroSequence({ section, canvas, still, hud, copy, hin
     return -1;
   };
 
+  // Scroll length matches the frame count: each frame gets 4 vh of scrolling
+  section.style.height = `${Math.round(N * 3.2)}vh`; // 3.2 vh per frame
   // Canvas sizing (cover-fit, device pixels capped for memory)
   let cw = 0, ch = 0;
   const resize = () => {
@@ -86,8 +93,9 @@ export async function startHeroSequence({ section, canvas, still, hud, copy, hin
     if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; dirty = true; }
   };
   const drawCover = (img, alpha) => {
-    const s = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
-    const w = img.naturalWidth * s, h = img.naturalHeight * s;
+    const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+    const s = Math.max(cw / iw, ch / ih);
+    const w = iw * s, h = ih * s;
     ctx.globalAlpha = alpha;
     ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
   };
@@ -136,8 +144,8 @@ export async function startHeroSequence({ section, canvas, still, hud, copy, hin
     last = now;
     const t = Math.min(1, Math.max(0, (window.scrollY - secTop) / secRange));
     const prev = shown;
-    shown += (t - shown) * Math.min(1, dt * 10);  // eased follow, same feel both directions
-    if (Math.abs(t - shown) < 1e-4) shown = t;
+    shown += (t - shown) * (1 - Math.pow(1 - 0.12, dt * 60));  // eased follow (lerp 0.12 per 60 Hz frame), same feel both directions
+    if (Math.abs(t - shown) < 2e-5) shown = t;
     const pos = shown * (N - 1);
     const i0 = Math.floor(pos), i1 = Math.min(N - 1, i0 + 1), f = pos - i0;
     const a = nearest(i0), b = nearest(i1);
@@ -146,7 +154,8 @@ export async function startHeroSequence({ section, canvas, still, hud, copy, hin
     if (key !== drawnKey || dirty) {
       if (a >= 0) {
         drawCover(frames[a], 1);
-        if (b >= 0 && b !== a && f > 0.02) drawCover(frames[b], f);
+        const xf = Math.min(1, Math.max(0, (f - 0.25) / 0.5)); // short crossfade mid-way between frames (less ghosting)
+        if (b >= 0 && b !== a && xf > 0) drawCover(frames[b], xf * xf * (3 - 2 * xf));
         ctx.globalAlpha = 1;
         if (still && still.style.visibility !== 'hidden') { still.style.visibility = 'hidden'; section.dataset.ready = 'seq'; }
       }

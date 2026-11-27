@@ -3,7 +3,7 @@
 //   src/assets/hero/frames.json             { u: [...], formats, initial: { w, p } }
 //   src/assets/img/hero-still(.|-m).webp    frame 0 (first paint + static fallback)
 //   build/hero/sizes.json                   before/after sizes for the report
-// Budget (user, 2026-11-27): phone set < 8 MB, laptop set < 15 MB (each format);
+// Budget (user, 2026-11-27, revised): phone set < 10 MB, laptop set < 18 MB (each format), quality floors AVIF 45 / WebP 60;
 // initial load before scrolling < 1.5 MB phone / < 2.5 MB laptop.
 // Usage: node tools/hero-frames.mjs
 import fs from 'node:fs';
@@ -16,8 +16,8 @@ const src = path.join(root, 'build/hero');
 const out = path.join(root, 'src/assets/hero');
 const MB = 1024 * 1024;
 const SETS = [
-  { from: 'wide', to: 'w', width: 1280, height: 720, cap: 15 * MB * 0.9, initialBudget: 2.5 * MB },
-  { from: 'phone', to: 'p', width: 720, height: 1280, cap: 8 * MB * 0.9, initialBudget: 1.5 * MB },
+  { from: 'wide', to: 'w', width: 1280, height: 720, cap: 18 * MB * 0.95, initialBudget: 2.5 * MB },
+  { from: 'phone', to: 'p', width: 720, height: 1280, cap: 10 * MB * 0.95, initialBudget: 1.5 * MB },
 ];
 const PAGE_BASE = 400 * 1024; // HTML, CSS, JS, font, still image, phone screens (measured ≈ 300 KB; margin kept)
 const meta = JSON.parse(fs.readFileSync(path.join(src, 'wide/frames.json'), 'utf8'));
@@ -48,7 +48,7 @@ for (const s of SETS) {
   fs.rmSync(tmp, { recursive: true, force: true });
   for (const fmt of ['avif', 'webp']) {
     // highest quality that fits the cap (step down until it fits)
-    const ladder = fmt === 'avif' ? (s.to === 'w' ? [52, 44, 36] : [48, 40, 32]) : (s.to === 'w' ? [64, 54, 44] : [60, 50, 40]); // ship mode: few steps
+    const ladder = fmt === 'avif' ? [54, 50, 47, 45] : [68, 64, 62, 60]; // quality floors (user): AVIF ≥ 45, WebP ≥ 60 — never blurrier/banded to fit a cap
     let bytes = 0, q = 0;
     const tmpDir = path.join(src, `_${s.to}_${fmt}`);
     for (q of ladder) {
@@ -60,7 +60,7 @@ for (const s of SETS) {
     fs.rmSync(tmpDir, { recursive: true, force: true });
     report.after[`${s.to}.${fmt}`] = bytes;
     report.quality[`${s.to}.${fmt}`] = q;
-    console.log(`${s.to}.${fmt}: q${q} → ${(bytes / MB).toFixed(2)} MB (avg ${(bytes / N / 1024).toFixed(0)} KB), cap ${(s.cap / 0.9 / MB).toFixed(0)} MB`);
+    console.log(`${s.to}.${fmt}: q${q} → ${(bytes / MB).toFixed(2)} MB (avg ${(bytes / N / 1024).toFixed(0)} KB), cap ${(s.cap / 0.95 / MB).toFixed(0)} MB${bytes > s.cap / 0.95 ? '  OVER CAP at the quality floor' : ''}`);
   }
   // initial frames before scrolling: frame 0 + every 4th, as many as fit the initial budget in the LARGER format (WebP)
   const sizes = [];
