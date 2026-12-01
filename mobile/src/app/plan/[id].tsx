@@ -1,7 +1,10 @@
 import * as DocumentPicker from 'expo-document-picker';
 import { router, Stack, useLocalSearchParams, usePreventRemove } from 'expo-router';
-import { useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, Alert, Pressable, Text, TextInput, View } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { onAppLeave } from '../../run/session';
+import { createDraftSaver, loadDraft } from '../../storage/draft';
+import { ActivityIndicator, Alert, AppState, Pressable, Text, TextInput, View } from 'react-native';
 import { ElevationChart } from '../../components/ElevationChart';
 import { Icon } from '../../components/Icon';
 import { Banner, Button, Card, Chip, NumberField, Row, Screen, Segmented, Stat, T } from '../../components/ui';
@@ -48,7 +51,7 @@ function draftFromPending(draft: SavedPlan): SavedPlan {
 }
 
 export default function PlanScreen() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id, restore } = useLocalSearchParams<{ id: string; restore?: string }>();
   const { plans, settings, savePlan } = useStore();
   const p = usePalette();
   const saved = plans.find((x) => x.id === id) ?? null;
@@ -65,7 +68,35 @@ export default function PlanScreen() {
   const errors = validatePlanInput(draft);
   const result = useMemo<PlanResult | null>(() => (errors.length ? null : generatePlan(draft)), [draft, errors.length]);
 
-  const set = (patch: Partial<SavedPlan>) => setDraft((d) => ({ ...d, ...patch }));
+  // Autosave drafts (debounced, and immediately when the app leaves the foreground) so nothing is lost if the app is closed.
+  const drafts = useMemo(() => createDraftSaver(AsyncStorage, Date.now), []);
+  const edited = useRef(false);
+  const [restoredNotice, setRestoredNotice] = useState(false);
+  useEffect(() => {
+    if (!restore) return;
+    loadDraft(AsyncStorage, id === 'new' ? undefined : id).then((d) => {
+      if (!d) return;
+      edited.current = true;
+      setDraft(d.draft);
+      setRestoredNotice(true);
+    });
+  }, [restore, id]);
+  useEffect(() => {
+    if (!edited.current) return;
+    if (dirty) drafts.change(draft);
+    else drafts.clear();
+  }, [draft, dirty, drafts]);
+  useEffect(() => {
+    const sub = onAppLeave(AppState, () => {
+      if (edited.current) drafts.flush();
+    });
+    return () => sub.remove();
+  }, [drafts]);
+
+  const set = (patch: Partial<SavedPlan>) => {
+    edited.current = true;
+    setDraft((d) => ({ ...d, ...patch }));
+  };
 
   const save = () => {
     if (errors.length) {
@@ -74,6 +105,7 @@ export default function PlanScreen() {
       return false;
     }
     savePlan(draft);
+    drafts.clear();
     return true;
   };
 
@@ -85,6 +117,7 @@ export default function PlanScreen() {
         style: 'destructive',
         onPress: () => {
           if (savedVersion) setDraft(savedVersion);
+          drafts.clear();
           setTimeout(repeat, 0);
         },
       },
@@ -130,6 +163,11 @@ export default function PlanScreen() {
             { value: 'splits', label: `Splits${result ? ` (${result.splits.length})` : ''}` },
           ]}
         />
+        {restoredNotice && (
+          <Pressable accessibilityRole="button" accessibilityHint="Dismiss" onPress={() => setRestoredNotice(false)} style={{ marginTop: space.sm }}>
+            <Banner kind="info" title="Restored unsaved changes">TerraPace was closed while you were editing. Save to keep them.</Banner>
+          </Pressable>
+        )}
       </View>
       {tab === 'setup' ? (
         <Setup draft={draft} set={set} errors={errors} result={result} onShowSplits={() => setTab('splits')} />

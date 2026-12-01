@@ -1,13 +1,17 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useBatteryLevel, useLowPowerMode } from 'expo-battery';
 import { activateKeepAwakeAsync, deactivateKeepAwake, isAvailableAsync } from 'expo-keep-awake';
 import * as Location from 'expo-location';
 import { router, Stack, useLocalSearchParams, usePreventRemove } from 'expo-router';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Alert, AppState, Linking, Text, View } from 'react-native';
 import { confirmAction } from '../../components/confirm';
 import { Icon } from '../../components/Icon';
 import { Banner, Button, Card, Row, Screen, Stat, T } from '../../components/ui';
 import { generatePlan, plannedTimeAt } from '../../pacing/plan';
 import { formatDelta, formatDistance, formatDuration, formatPace, kmToUnit, unitKm } from '../../pacing/units';
+import { gpsHealth, powerWarning, readout } from '../../run/gps';
+import { clearSession, createRunSaver, endAt, loadSession, onAppLeave, resumeDecision, type Point, type RunSession } from '../../run/session';
 import { addFix, createTracker, currentPaceSecPerKm, elapsedSec, finish, pause, resume, splitDurations, start, type TrackerState } from '../../run/tracker';
 import { displayName } from '../../storage/defaults';
 import { usePalette, useStore } from '../../storage/store';
@@ -20,9 +24,20 @@ const GAP_WARNING_SEC = 20;
 const clock = () => Date.now();
 
 export default function RunScreen() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id, mode } = useLocalSearchParams<{ id: string; mode?: string }>();
   const { plans } = useStore();
   const plan = plans.find((x) => x.id === id);
+  // Restoring after an interruption: load the saved run first.
+  const [restored, setRestored] = useState<RunSession | null | 'loading'>(mode ? 'loading' : null);
+  useEffect(() => {
+    if (!mode) return;
+    loadSession(AsyncStorage).then((s) => setRestored(s && s.planId === id ? s : null));
+  }, [mode, id]);
+  if (restored === 'loading') return <Screen><T kind="secondary">Restoring your run…</T></Screen>;
+  if (plan && restored && mode === 'summary') {
+    const d = resumeDecision(restored, clock());
+    return <Summary tracker={d.kind === 'summary' ? d.tracker : endAt(restored)} planId={plan.id} notFinished={d.kind !== 'summary' || d.notFinished} onDone={() => clearSession(AsyncStorage)} />;
+  }
   if (!plan) {
     return (
       <Screen>
@@ -31,10 +46,10 @@ export default function RunScreen() {
       </Screen>
     );
   }
-  return <Run planId={plan.id} />;
+  return <Run planId={plan.id} restored={restored && mode === 'resume' ? restored : null} />;
 }
 
-function Run({ planId }: { planId: string }) {
+function Run({ planId, restored }: { planId: string; restored: RunSession | null }) {
   const p = usePalette();
   const { plans } = useStore();
   const plan = plans.find((x) => x.id === planId)!;
@@ -42,8 +57,11 @@ function Run({ planId }: { planId: string }) {
   const uKm = unitKm(u);
   const result = generatePlan(plan);
 
-  const [tracker, setTracker] = useState<TrackerState>(createTracker);
+  const [tracker, setTracker] = useState<TrackerState>(() => restored?.tracker ?? createTracker());
   const trackerRef = useRef(tracker);
+  // Accepted GPS points so far (saved with the run so an interrupted run can be resumed).
+  const pointsRef = useRef<Point[]>(restored?.points ?? []);
+  const saver = useMemo(() => createRunSaver(AsyncStorage, clock), []);
   useEffect(() => {
     trackerRef.current = tracker;
   }, [tracker]);
@@ -51,9 +69,10 @@ function Run({ planId }: { planId: string }) {
   const [permission, setPermission] = useState<Permission>('unknown');
   const [gpsError, setGpsError] = useState<string | null>(null);
   const [accuracy, setAccuracy] = useState<number | null>(null);
-  const [gapWarning, setGapWarning] = useState(false);
+  const [gapWarning, setGapWarning] = useState(restored != null && restored.tracker.status === 'running');
   const subRef = useRef<Location.LocationSubscription | null>(null);
   const lastFixAt = useRef<number | null>(null);
+  const [lastFix, setLastFix] = useState<number | null>(null);
 
   const active = tracker.status === 'running' || tracker.status === 'paused';
 
@@ -71,6 +90,7 @@ function Run({ planId }: { planId: string }) {
         onPress: () => {
           stopWatching();
           setTracker((t) => finish(t, clock()));
+          saver.clear();
           setTimeout(repeat, 0);
         },
       },
@@ -78,6 +98,18 @@ function Run({ planId }: { planId: string }) {
   });
 
   useEffect(() => stopWatching, [stopWatching]);
+
+  // Persist the run: every split, every ~10 s, and immediately when the app leaves the foreground.
+  useEffect(() => {
+    if (tracker.status === 'finished') saver.clear();
+    else saver.update(planId, tracker, pointsRef.current);
+  }, [tracker, planId, saver]);
+  useEffect(() => {
+    const sub = onAppLeave(AppState, () => {
+      if (trackerRef.current.status !== 'idle' && trackerRef.current.status !== 'finished') saver.flush();
+    });
+    return () => sub.remove();
+  }, [saver]);
 
   // Clock tick for elapsed time.
   useEffect(() => {
@@ -100,8 +132,14 @@ function Run({ planId }: { planId: string }) {
       { accuracy: Location.Accuracy.BestForNavigation, timeInterval: 1000, distanceInterval: 0 },
       (loc) => {
         lastFixAt.current = clock();
+        setLastFix(lastFixAt.current);
         setAccuracy(loc.coords.accuracy ?? null);
-        setTracker((t) => addFix(t, { lat: loc.coords.latitude, lon: loc.coords.longitude, accuracyM: loc.coords.accuracy ?? null, timestamp: loc.timestamp }, uKm));
+        setTracker((t) => {
+          const n = addFix(t, { lat: loc.coords.latitude, lon: loc.coords.longitude, accuracyM: loc.coords.accuracy ?? null, timestamp: loc.timestamp }, uKm);
+          const pts = pointsRef.current;
+          if (n.acceptedFixes > t.acceptedFixes && (!pts.length || pts[pts.length - 1][2] !== loc.timestamp)) pts.push([loc.coords.latitude, loc.coords.longitude, loc.timestamp]);
+          return n;
+        });
       },
       (message) => setGpsError(message),
     );
@@ -128,6 +166,25 @@ function Run({ planId }: { planId: string }) {
       setTracker(createTracker());
     }
   };
+
+  // Resumed after the app was killed while running: restart GPS straight away (time kept counting from the wall clock).
+  const restartedRef = useRef(false);
+  useEffect(() => {
+    if (!restored || restartedRef.current || restored.tracker.status !== 'running') return;
+    restartedRef.current = true;
+    (async () => {
+      try {
+        const perm = await Location.getForegroundPermissionsAsync();
+        if (perm.status === 'granted') {
+          setPermission('granted');
+          await watch();
+        } else setGpsError('Location permission is needed to keep measuring. Pause and resume to grant it.');
+      } catch {
+        setGpsError('GPS could not be restarted. Pause and resume to try again.');
+      }
+    })();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [restored]);
 
   const confirmFinish = () =>
     confirmAction({
@@ -192,6 +249,7 @@ function Run({ planId }: { planId: string }) {
       accuracy={accuracy}
       gpsError={gpsError}
       gapWarning={gapWarning}
+      lastFixAt={lastFix}
       onDismissGap={() => setGapWarning(false)}
       onPause={() => {
         stopWatching();
@@ -241,6 +299,7 @@ function Live({
   accuracy,
   gpsError,
   gapWarning,
+  lastFixAt,
   onDismissGap,
   onPause,
   onResume,
@@ -253,6 +312,7 @@ function Live({
   accuracy: number | null;
   gpsError: string | null;
   gapWarning: boolean;
+  lastFixAt: number | null;
   onDismissGap: () => void;
   onPause: () => void;
   onResume: () => void;
@@ -273,6 +333,10 @@ function Live({
   const done = km >= plan.distanceKm;
   const splitProgressKm = km - split.startKm;
   const paused = tracker.status === 'paused';
+  // Weak or missing GPS: hide ahead/behind and current pace rather than show wrong numbers.
+  const health = gpsHealth({ status: tracker.status, acceptedFixes: tracker.acceptedFixes, lastFixAt, accuracyM: accuracy, now });
+  const show = readout(health);
+  const power = powerWarning(useLowPowerMode(), useBatteryLevel());
 
   return (
     <View style={{ flex: 1, backgroundColor: p.bg }}>
@@ -280,6 +344,7 @@ function Live({
       <Screen>
         {waiting && !paused && <Banner kind="info" title="Waiting for GPS…">Stand still outdoors with a clear view of the sky for a few seconds.</Banner>}
         {gpsError && <Banner title="GPS problem">{gpsError}</Banner>}
+        {power && <T kind="caption" style={{ marginBottom: space.sm }}>{power}</T>}
         {gapWarning && (
           <Banner title="GPS paused while TerraPace was in the background">
             Distance during that time may be missing. Keep TerraPace on screen while you run.
@@ -301,13 +366,13 @@ function Live({
           </Text>
           <T kind="secondary">{`per ${u} · ${split.reasons.filter((r) => r.kind !== 'rebalance').map((r) => r.label).join(' · ') || 'even'}`}</T>
           <Text
-            accessibilityLabel={`${Math.abs(Math.round(ahead))} seconds ${ahead >= 0 ? 'ahead of' : 'behind'} plan`}
-            style={{ color: ahead >= 0 ? p.ahead : p.behind, fontSize: 34, fontWeight: '800', marginTop: space.md, fontVariant: ['tabular-nums'] }}
+            accessibilityLabel={!show.showAheadBehind && !waiting ? 'GPS weak: ahead or behind is hidden until the signal returns' : `${Math.abs(Math.round(ahead))} seconds ${ahead >= 0 ? 'ahead of' : 'behind'} plan`}
+            style={{ color: !show.showAheadBehind && !waiting ? p.textSecondary : ahead >= 0 ? p.ahead : p.behind, fontSize: 34, fontWeight: '800', marginTop: space.md, fontVariant: ['tabular-nums'] }}
             numberOfLines={1}
             adjustsFontSizeToFit
             maxFontSizeMultiplier={1.3}
           >
-            {waiting ? '—' : Math.abs(ahead) < 1 ? 'On plan' : `${formatDuration(Math.abs(ahead))} ${ahead > 0 ? 'ahead' : 'behind'}`}
+            {waiting ? '—' : !show.showAheadBehind ? 'GPS weak' : Math.abs(ahead) < 1 ? 'On plan' : `${formatDuration(Math.abs(ahead))} ${ahead > 0 ? 'ahead' : 'behind'}`}
           </Text>
         </Card>
 
@@ -317,7 +382,7 @@ function Live({
             <Stat label={`Distance (${u})`} value={kmToUnit(km, u).toFixed(2)} />
           </Row>
           <Row>
-            <Stat label={`Current pace /${u}`} value={pace ? formatPace(pace * uKm) : '--:--'} />
+            <Stat label={`Current pace /${u}`} value={pace && show.showCurrentPace ? formatPace(pace * uKm) : '--:--'} />
             <Stat label={`Split ${split.index} progress`} value={`${kmToUnit(Math.max(0, splitProgressKm), u).toFixed(2)} / ${kmToUnit(split.lengthKm, u).toFixed(2)}`} />
           </Row>
           {next && <T kind="caption" style={{ marginTop: space.md }}>{`Next: ${u === 'mi' ? 'mile' : 'km'} ${next.index} at ${formatPace(next.paceSecPerUnit)}/${u}`}</T>}
@@ -337,7 +402,7 @@ function Live({
   );
 }
 
-function Summary({ tracker, planId }: { tracker: TrackerState; planId: string }) {
+function Summary({ tracker, planId, notFinished = false, onDone }: { tracker: TrackerState; planId: string; notFinished?: boolean; onDone?: () => void }) {
   const p = usePalette();
   const { plans } = useStore();
   const plan = plans.find((x) => x.id === planId)!;
@@ -350,6 +415,7 @@ function Summary({ tracker, planId }: { tracker: TrackerState; planId: string })
   return (
     <Screen>
       <Stack.Screen options={{ title: 'Run summary' }} />
+      {notFinished && <Banner kind="info" title="Run not finished">The app was closed during this run. Times stop at the last moment TerraPace saved it.</Banner>}
       <Card>
         <Row style={{ marginBottom: space.lg }}>
           <Stat label="Time" value={formatDuration(elapsed)} />
@@ -379,7 +445,14 @@ function Summary({ tracker, planId }: { tracker: TrackerState; planId: string })
         <Banner kind="info" title="No full splits">{`You finished before completing the first ${u === 'mi' ? 'mile' : 'kilometre'}.`}</Banner>
       )}
       <T kind="caption" style={{ marginBottom: space.md }}>Run history isn’t saved in this version — take a screenshot if you want to keep this summary.</T>
-      <Button title="Done" onPress={() => router.back()} />
+      <Button
+        title="Done"
+        onPress={() => {
+          onDone?.();
+          if (router.canGoBack()) router.back();
+          else router.replace('/');
+        }}
+      />
     </Screen>
   );
 }

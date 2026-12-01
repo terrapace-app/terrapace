@@ -4,6 +4,7 @@ import { Modal, Pressable, Text, View } from 'react-native';
 import { confirmAction } from '../components/confirm';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Icon, type IconName } from '../components/Icon';
+import { Interrupted } from '../components/Interrupted';
 import { Button, Card, EmptyState, IconButton, Screen, T } from '../components/ui';
 import { formatDistance, formatDuration, formatPace, paceToUnit } from '../pacing/units';
 import { displayName } from '../storage/defaults';
@@ -33,6 +34,7 @@ export default function Plans() {
     <>
       <Stack.Screen options={{ headerRight: () => <IconButton icon="settings" label="Settings" onPress={() => router.push('/settings')} /> }} />
       <Screen>
+        <Interrupted />
         {plans.length === 0 ? (
           <EmptyState
             icon="flag"
