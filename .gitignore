@@ -21,10 +21,6 @@ website/assets/incoming/*
 !website/assets/incoming/.gitkeep
 website/assets/blender/
 # Local-only working notes (kept on this machine, never public)
-[Cc][Ll][Aa][Uu][Dd][Ee].md
-mobile/[Cc][Ll][Aa][Uu][Dd][Ee].md
-.[Cc][Ll][Aa][Uu][Dd][Ee]/
-mobile/.[Cc][Ll][Aa][Uu][Dd][Ee]/
 legacy/
 todo-today.md
 docs/store/play-submission-guide.md
